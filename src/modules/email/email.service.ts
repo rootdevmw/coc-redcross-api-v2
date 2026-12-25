@@ -23,6 +23,10 @@ export class EmailService {
       this.logger.log(`Email transport initialized: ${this.delivery.provider}`);
   }
 
+  getProvider() {
+    return this.delivery.provider;
+  }
+
   private async sendEmailSafely(payload: EmailMessage, context: string) {
     const result = await this.delivery.send(payload);
     if (result.status === 'accepted')
@@ -215,6 +219,22 @@ export class EmailService {
       `),
       },
       'Reset password email',
+    );
+  }
+
+  async sendDeliveryTest(email: string) {
+    this.logger.log(`Sending email delivery test → ${email}`);
+    return this.sendEmailSafely(
+      {
+        to: email,
+        subject: 'Email delivery test - Church of Christ at Redcross',
+        html: this.wrapEmail(`
+          <p style="margin:0 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#9ca3af;">Email delivery test</p>
+          <h2 style="margin:0 0 12px;font-size:20px;color:#ffffff;">The app sent a test email</h2>
+          <p style="margin:0;font-size:14px;line-height:1.6;color:#9ca3af;">This message was sent by the Church of Christ at Redcross app using its configured email transport.</p>
+        `),
+      },
+      'Email delivery test',
     );
   }
 

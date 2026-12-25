@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   NotFoundException,
 } from '@nestjs/common';
 import { isEmail } from 'class-validator';
@@ -56,8 +57,75 @@ const passwords: PasswordCrypto = {
   hash: (value) => bcrypt.hash(value, 10),
   compare: (value, hash) => bcrypt.compare(value, hash),
 };
+function accountId(input: unknown) {
+  const value = typeof input === 'bigint' ? input.toString() : input;
+  if (
+    typeof value !== 'string' ||
+    !/^[1-9]\d*$/.test(value) ||
+    value.length > 19 ||
+    BigInt(value) > 9223372036854775807n
+  )
+    throw new BadRequestException('Use a valid account.');
+  return BigInt(value);
+}
 const invalidLink = () =>
   new NotFoundException('Invalid or expired password link.');
+
+export async function resetAccountPasswordByRoot(
+  prisma: PrismaService,
+  audit: AuditService,
+  targetIdInput: unknown,
+  input: unknown,
+  actor?: { id?: unknown; roles?: string[] },
+  crypto: PasswordCrypto = passwords,
+) {
+  if (!actor?.roles?.includes('ROOT'))
+    throw new ForbiddenException('Only ROOT can reset account passwords.');
+  const actorId = accountId(actor.id);
+  const targetId = accountId(targetIdInput);
+  const source = accountObject(input);
+  const password = accountNewPassword(source.password);
+  const hash = await crypto.hash(password);
+  const user = await prisma.$transaction(
+    async (tx) => {
+      const currentActor = await tx.user.findFirst({
+        where: {
+          id: actorId,
+          deletedAt: null,
+          roles: { some: { role: { name: 'ROOT', deletedAt: null } } },
+        },
+        select: { id: true },
+      });
+      if (!currentActor)
+        throw new ForbiddenException(
+          'Your current account cannot reset passwords.',
+        );
+      const target = await tx.user.findFirst({
+        where: { id: targetId, deletedAt: null },
+        select: { id: true, email: true },
+      });
+      if (!target) throw new NotFoundException('Account not found.');
+      await tx.user.update({
+        where: { id: target.id },
+        data: { password: hash },
+      });
+      await tx.passwordResetToken.deleteMany({
+        where: { email: target.email },
+      });
+      await tx.session.deleteMany({ where: { userId: target.id } });
+      return target;
+    },
+    { isolationLevel: 'Serializable' },
+  );
+  await audit.log({
+    action: 'PASSWORD_RESET_BY_ROOT',
+    entity: 'User',
+    entityId: user.id.toString(),
+    userId: actorId,
+    after: { email: user.email },
+  });
+  return { success: true, data: {}, meta: {} };
+}
 
 export async function finishAccountPassword(
   prisma: PrismaService,

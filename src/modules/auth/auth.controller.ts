@@ -91,6 +91,28 @@ export class AuthController {
   }
 
   // -----------------------------
+  // ROOT-SET PASSWORD RESET
+  // -----------------------------
+  @Post('users/:userId/reset-password')
+  @Roles('ROOT')
+  resetUserPassword(
+    @Param('userId') userId: string,
+    @Body() dto: { password: string },
+    @Req() req: any,
+  ) {
+    return this.service.resetUserPassword(userId, dto, req.user);
+  }
+
+  // -----------------------------
+  // ROOT EMAIL DELIVERY TEST
+  // -----------------------------
+  @Post('email-delivery-test')
+  @Roles('ROOT')
+  sendEmailDeliveryTest(@Req() req: any) {
+    return this.service.sendEmailDeliveryTest(req.user);
+  }
+
+  // -----------------------------
   // SET PASSWORD (FIRST TIME)
   // -----------------------------
   @Post('set-password')

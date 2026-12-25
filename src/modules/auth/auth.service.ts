@@ -1,4 +1,5 @@
 import {
+  ForbiddenException,
   Injectable,
   InternalServerErrorException,
   Logger,
@@ -16,6 +17,7 @@ import {
   accountEmail,
   accountLoginInput,
   finishAccountPassword,
+  resetAccountPasswordByRoot,
   changeAccountPassword,
 } from './account-flows';
 
@@ -88,6 +90,64 @@ export class AuthService {
   // REQUEST RESET (KEEP MANUAL)
   // -----------------------------
   async requestPasswordReset(email: string) {
+    return this.createPasswordReset(email);
+  }
+
+  resetUserPassword(
+    userId: string,
+    dto: unknown,
+    actor?: { id?: unknown; roles?: string[] },
+  ) {
+    return resetAccountPasswordByRoot(
+      this.prisma,
+      this.auditService,
+      userId,
+      dto,
+      actor,
+    );
+  }
+
+  async sendEmailDeliveryTest(actor?: { id?: unknown; roles?: string[] }) {
+    const actorIdText =
+      typeof actor?.id === 'bigint' ? actor.id.toString() : actor?.id;
+    if (
+      !actor?.roles?.includes('ROOT') ||
+      typeof actorIdText !== 'string' ||
+      !/^[1-9]\d*$/.test(actorIdText) ||
+      actorIdText.length > 19 ||
+      BigInt(actorIdText) > 9223372036854775807n
+    )
+      throw new ForbiddenException('Only ROOT can run email delivery tests.');
+
+    const actorId = BigInt(actorIdText);
+    const root = await this.prisma.user.findFirst({
+      where: {
+        id: actorId,
+        deletedAt: null,
+        roles: { some: { role: { name: 'ROOT', deletedAt: null } } },
+      },
+      select: { id: true, email: true },
+    });
+    if (!root)
+      throw new ForbiddenException('Your current account cannot run email tests.');
+
+    const delivery = await this.emailService.sendDeliveryTest(root.email);
+    const data = {
+      accepted: delivery.status === 'accepted',
+      provider: this.emailService.getProvider(),
+      ...(delivery.status === 'accepted' ? {} : { code: delivery.code }),
+    };
+    await this.auditService.log({
+      action: 'EMAIL_DELIVERY_TESTED',
+      entity: 'User',
+      entityId: root.id.toString(),
+      userId: root.id,
+      after: data,
+    });
+    return { success: true, data, meta: {} };
+  }
+
+  private async createPasswordReset(email: string) {
     const normalizedEmail = accountEmail(email);
 
     this.logger.log(`PASSWORD_RESET_REQUEST → ${normalizedEmail}`);

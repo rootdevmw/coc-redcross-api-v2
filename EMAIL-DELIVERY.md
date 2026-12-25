@@ -62,6 +62,10 @@ pm2 restart api --update-env
 
 No database migration or new package is required. These commands are deployment instructions; production has not been changed from this workspace. After setup, request a reset for an account you control and check the inbox and server logs. Provider acceptance alone does not establish inbox delivery.
 
+## Test delivery from the running app
+
+After deploying the API and frontend changes, sign in as a ROOT user and select **Send test email** on the dashboard. The app sends a fixed test message to that ROOT account's email through the API's configured transport. The page reports the selected provider and whether it accepted the message. Check the inbox and spam folder; provider acceptance does not guarantee inbox delivery. The API also logs `Email delivery test accepted by <provider>` or the safe failure code, such as `ETIMEDOUT` or `MAIL_NOT_CONFIGURED`.
+
 ## Delivery behavior and troubleshooting
 
 - Startup logs show `Email transport initialized: gmail-api` when API mode is configured. Missing or invalid configuration logs the required setting names, without their values.

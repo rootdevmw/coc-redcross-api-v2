@@ -19,11 +19,38 @@ export function memberEditorInput(input: unknown, partial = false) {
     throw new BadRequestException('Member details are required.');
   const source = input as Record<string, unknown>;
   const result: {
+    memberNumber?: string;
     firstName?: string;
+    middleName?: string;
     lastName?: string;
     prefix?: string;
     status?: string;
     phone?: string;
+    emailAddress?: string;
+    postalAddress?: string;
+    physicalAddress?: string;
+    dateOfBirthKnown?: string;
+    dateOfBirthText?: string;
+    baptismDateKnown?: string;
+    baptismDateText?: string;
+    maritalStatus?: string;
+    ownChildren?: string;
+    dependentChildren?: string;
+    employmentStatus?: string;
+    educationalQualifications?: string;
+    belongsToHomeCell?: string;
+    homeCellAffiliation?: string;
+    lastCongregation?: string;
+    joinedChurchDateKnown?: string;
+    joinedChurchDateText?: string;
+    homeVillage?: string;
+    traditionalAuthority?: string;
+    homeDistrict?: string;
+    nextOfKin?: string;
+    nextOfKinPhone?: string;
+    householdHeadName?: string;
+    householdHeadIsMember?: string;
+    householdHeadPhone?: string;
     location?: string;
     imageUrl?: string;
     bio?: string;
@@ -33,11 +60,38 @@ export function memberEditorInput(input: unknown, partial = false) {
     ministryIds?: string[];
   } = {};
   for (const key of [
+    'memberNumber',
     'firstName',
+    'middleName',
     'lastName',
     'prefix',
     'status',
     'phone',
+    'emailAddress',
+    'postalAddress',
+    'physicalAddress',
+    'dateOfBirthKnown',
+    'dateOfBirthText',
+    'baptismDateKnown',
+    'baptismDateText',
+    'maritalStatus',
+    'ownChildren',
+    'dependentChildren',
+    'employmentStatus',
+    'educationalQualifications',
+    'belongsToHomeCell',
+    'homeCellAffiliation',
+    'lastCongregation',
+    'joinedChurchDateKnown',
+    'joinedChurchDateText',
+    'homeVillage',
+    'traditionalAuthority',
+    'homeDistrict',
+    'nextOfKin',
+    'nextOfKinPhone',
+    'householdHeadName',
+    'householdHeadIsMember',
+    'householdHeadPhone',
     'location',
     'imageUrl',
     'bio',
@@ -48,10 +102,10 @@ export function memberEditorInput(input: unknown, partial = false) {
     if (value === undefined) {
       if (
         !partial &&
-        ['firstName', 'lastName', 'prefix', 'status'].includes(key)
+        ['firstName', 'lastName', 'status'].includes(key)
       )
         throw new BadRequestException(
-          'Name, church title and membership status are required.',
+          'First name, last name and membership status are required.',
         );
       continue;
     }
@@ -60,21 +114,26 @@ export function memberEditorInput(input: unknown, partial = false) {
     result[key] = key === 'bio' ? value : value.trim();
     if (['firstName', 'lastName'].includes(key) && !result[key])
       throw new BadRequestException('First and last name cannot be blank.');
-    if (
-      ['firstName', 'lastName', 'phone', 'location', 'imageUrl'].includes(
-        key,
-      ) &&
-      value.length > 191
-    )
+    const maxLength =
+      key === 'memberNumber'
+        ? 100
+        : ['postalAddress', 'physicalAddress', 'ownChildren', 'dependentChildren', 'educationalQualifications'].includes(key)
+          ? 5000
+          : ['dateOfBirthText', 'baptismDateText', 'joinedChurchDateText'].includes(key)
+            ? 100
+            : ['dateOfBirthKnown', 'baptismDateKnown', 'belongsToHomeCell', 'joinedChurchDateKnown', 'householdHeadIsMember'].includes(key)
+              ? 50
+              : 191;
+    if (value.length > maxLength)
       throw new BadRequestException(
-        'Name, contact and photo URL fields must fit within 191 characters.',
+        `Member fields must fit within ${maxLength} characters.`,
       );
   }
   if (result.prefix !== undefined)
     result.prefix = normalizeMemberPrefix(result.prefix);
   if (
     result.prefix !== undefined &&
-    !['PASTOR', 'DEACON', 'SISTER', 'BROTHER'].includes(result.prefix)
+    !['', 'PASTOR', 'DEACON', 'SISTER', 'BROTHER'].includes(result.prefix)
   )
     throw new BadRequestException('Choose a valid church title.');
   if (
@@ -172,11 +231,38 @@ export async function saveMemberEditor(
         );
     }
     const base = {
+      memberNumber: fields.memberNumber === undefined ? undefined : fields.memberNumber || null,
       firstName: fields.firstName,
+      middleName: fields.middleName === undefined ? undefined : fields.middleName || null,
       lastName: fields.lastName,
       prefix: fields.prefix,
       status: fields.status,
       phone: fields.phone,
+      emailAddress: fields.emailAddress === undefined ? undefined : fields.emailAddress || null,
+      postalAddress: fields.postalAddress === undefined ? undefined : fields.postalAddress || null,
+      physicalAddress: fields.physicalAddress === undefined ? undefined : fields.physicalAddress || null,
+      dateOfBirthKnown: fields.dateOfBirthKnown === undefined ? undefined : fields.dateOfBirthKnown || null,
+      dateOfBirthText: fields.dateOfBirthText === undefined ? undefined : fields.dateOfBirthText || null,
+      baptismDateKnown: fields.baptismDateKnown === undefined ? undefined : fields.baptismDateKnown || null,
+      baptismDateText: fields.baptismDateText === undefined ? undefined : fields.baptismDateText || null,
+      maritalStatus: fields.maritalStatus === undefined ? undefined : fields.maritalStatus || null,
+      ownChildren: fields.ownChildren === undefined ? undefined : fields.ownChildren || null,
+      dependentChildren: fields.dependentChildren === undefined ? undefined : fields.dependentChildren || null,
+      employmentStatus: fields.employmentStatus === undefined ? undefined : fields.employmentStatus || null,
+      educationalQualifications: fields.educationalQualifications === undefined ? undefined : fields.educationalQualifications || null,
+      belongsToHomeCell: fields.belongsToHomeCell === undefined ? undefined : fields.belongsToHomeCell || null,
+      homeCellAffiliation: fields.homeCellAffiliation === undefined ? undefined : fields.homeCellAffiliation || null,
+      lastCongregation: fields.lastCongregation === undefined ? undefined : fields.lastCongregation || null,
+      joinedChurchDateKnown: fields.joinedChurchDateKnown === undefined ? undefined : fields.joinedChurchDateKnown || null,
+      joinedChurchDateText: fields.joinedChurchDateText === undefined ? undefined : fields.joinedChurchDateText || null,
+      homeVillage: fields.homeVillage === undefined ? undefined : fields.homeVillage || null,
+      traditionalAuthority: fields.traditionalAuthority === undefined ? undefined : fields.traditionalAuthority || null,
+      homeDistrict: fields.homeDistrict === undefined ? undefined : fields.homeDistrict || null,
+      nextOfKin: fields.nextOfKin === undefined ? undefined : fields.nextOfKin || null,
+      nextOfKinPhone: fields.nextOfKinPhone === undefined ? undefined : fields.nextOfKinPhone || null,
+      householdHeadName: fields.householdHeadName === undefined ? undefined : fields.householdHeadName || null,
+      householdHeadIsMember: fields.householdHeadIsMember === undefined ? undefined : fields.householdHeadIsMember || null,
+      householdHeadPhone: fields.householdHeadPhone === undefined ? undefined : fields.householdHeadPhone || null,
       location: fields.location,
       imageUrl:
         fields.imageUrl === undefined ? undefined : fields.imageUrl || null,

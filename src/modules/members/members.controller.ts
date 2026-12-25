@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Controller,
   Get,
   Post,
@@ -10,7 +11,10 @@ import {
   Req,
   UseGuards,
   Res,
+  UploadedFile,
+  UseInterceptors,
 } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { Roles } from '../auth/decorator/roles.decorator';
 import { MembersService } from './members.service';
 import { CreateMemberDto } from './dto/create-member.dto';
@@ -24,6 +28,44 @@ import type { LeadershipQuery } from '../../common/utils/church-group-editor';
 @Roles('DEACON')
 export class MembersController {
   constructor(private service: MembersService) {}
+
+  @Get('import/template')
+  @UseGuards(SessionAuthGuard)
+  async importTemplate(@Res() res: Response) {
+    const { buffer } = await this.service.importTemplate();
+    res.set({
+      'Content-Type':
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'Content-Disposition': 'attachment; filename="church-member-template.xlsx"',
+      'Content-Length': buffer.length,
+    });
+    res.end(buffer);
+  }
+
+  @Post('import/preview')
+  @UseGuards(SessionAuthGuard)
+  @UseInterceptors(
+    FileInterceptor('file', { limits: { fileSize: 10 * 1024 * 1024 } }),
+  )
+  previewImport(@UploadedFile() file: Express.Multer.File | undefined) {
+    if (!file)
+      throw new BadRequestException('Choose an .xlsx or .csv member register.');
+    return this.service.previewImport(file.originalname, file.buffer);
+  }
+
+  @Post('import')
+  @UseGuards(SessionAuthGuard)
+  @UseInterceptors(
+    FileInterceptor('file', { limits: { fileSize: 10 * 1024 * 1024 } }),
+  )
+  importMembers(
+    @UploadedFile() file: Express.Multer.File | undefined,
+    @Req() req: any,
+  ) {
+    if (!file)
+      throw new BadRequestException('Choose an .xlsx or .csv member register.');
+    return this.service.importMembers(file.originalname, file.buffer, req.user);
+  }
 
   @Get('export/xlsx')
   @UseGuards(SessionAuthGuard)

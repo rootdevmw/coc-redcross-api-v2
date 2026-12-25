@@ -12,25 +12,25 @@ datasource db {
 //////////////////////////////////////////////////////
 
 model User {
-  id        BigInt   @id @default(autoincrement())
-  email     String   @unique
+  id        BigInt     @id @default(autoincrement())
+  email     String     @unique
   password  String
-  createdAt DateTime @default(now())
-  deletedAt DateTime? 
-  roles  UserRole[]
-  member   Member?  @relation("UserMember")
+  createdAt DateTime   @default(now())
+  deletedAt DateTime?
+  roles     UserRole[]
+  member    Member?    @relation("UserMember")
 
-  sessions Session[]
+  sessions       Session[]
+  prayerWarriors PrayerWarrior[]
 
   @@index([deletedAt])
-  prayerWarriors PrayerWarrior[]
 }
 
 model Role {
-  id    BigInt @id @default(autoincrement())
-  name  String @unique
+  id        BigInt     @id @default(autoincrement())
+  name      String     @unique
   deletedAt DateTime?
-  users UserRole[]
+  users     UserRole[]
 
   @@index([deletedAt])
 }
@@ -50,40 +50,67 @@ model UserRole {
 //////////////////////////////////////////////////////
 
 model Member {
-  id           BigInt   @id @default(autoincrement())
-  userId       BigInt?  @unique
+  id     BigInt  @id @default(autoincrement())
+  userId BigInt? @unique
 
-  prefix       String
-  firstName    String
-  lastName     String
-  phone        String?
-  status       String
-  imageUrl     String?
+  prefix          String
+  firstName       String
+  middleName      String? @db.VarChar(191)
+  lastName        String
+  memberNumber    String? @unique @db.VarChar(100)
+  phone           String?
+  emailAddress    String? @db.VarChar(191)
+  postalAddress   String? @db.Text
+  physicalAddress String? @db.Text
+  status          String
+  imageUrl        String?
 
-  baptized     Boolean  @default(false)
-  baptismDate  DateTime?
+  baptized                  Boolean   @default(false)
+  baptismDate               DateTime?
+  baptismDateKnown          String?   @db.VarChar(50)
+  baptismDateText           String?   @db.VarChar(100)
+  dateOfBirthKnown          String?   @db.VarChar(50)
+  dateOfBirthText           String?   @db.VarChar(100)
+  maritalStatus             String?   @db.VarChar(191)
+  ownChildren               String?   @db.Text
+  dependentChildren         String?   @db.Text
+  employmentStatus          String?   @db.VarChar(191)
+  educationalQualifications String?   @db.Text
+  belongsToHomeCell         String?   @db.VarChar(50)
+  homeCellAffiliation       String?   @db.VarChar(191)
+  lastCongregation          String?   @db.VarChar(191)
+  joinedChurchDateKnown     String?   @db.VarChar(50)
+  joinedChurchDateText      String?   @db.VarChar(100)
+  homeVillage               String?   @db.VarChar(191)
+  traditionalAuthority      String?   @db.VarChar(191)
+  homeDistrict              String?   @db.VarChar(191)
+  nextOfKin                 String?   @db.VarChar(191)
+  nextOfKinPhone            String?   @db.VarChar(191)
+  householdHeadName         String?   @db.VarChar(191)
+  householdHeadIsMember     String?   @db.VarChar(50)
+  householdHeadPhone        String?   @db.VarChar(191)
 
-  location     String?
-  createdAt    DateTime @default(now())
-  deletedAt    DateTime?
-  homecellId   BigInt?
+  location   String?
+  createdAt  DateTime  @default(now())
+  deletedAt  DateTime?
+  homecellId BigInt?
 
-  user   User? @relation("UserMember", fields: [userId], references: [id])
+  user         User?            @relation("UserMember", fields: [userId], references: [id])
   ministries   MemberMinistry[]
   programItems ProgramItem[]
   contents     Content[]
 
-  homecell     Homecell? @relation("HomecellMembers", fields: [homecellId], references: [id])
-  leadingHomecells Homecell[] @relation("HomecellLeader")
+  homecell          Homecell?  @relation("HomecellMembers", fields: [homecellId], references: [id])
+  leadingHomecells  Homecell[] @relation("HomecellLeader")
   leadingMinistries Ministry[] @relation("MinistryLeader")
 
-  homecells Homecell[] @relation("HomecellOverseer")
-  overseeingMinistries Ministry[] @relation("MinistryOverseer")
+  homecells            Homecell[]            @relation("HomecellOverseer")
+  overseeingMinistries Ministry[]            @relation("MinistryOverseer")
+  programTemplateItems ProgramTemplateItem[]
+  attentionActions     AttentionAction[]
+  bio                  MemberBio?
 
   @@index([deletedAt])
-  programTemplateItems ProgramTemplateItem[]
-  attentionActions AttentionAction[]
-  bio MemberBio?
 }
 
 model MemberMinistry {
@@ -101,34 +128,34 @@ model MemberMinistry {
 //////////////////////////////////////////////////////
 
 model Homecell {
-  id         BigInt   @id @default(autoincrement())
+  id         BigInt    @id @default(autoincrement())
   name       String
   location   String?
-  slug       String @unique
+  slug       String    @unique
   leaderId   BigInt?
   overseerId BigInt?
-  createdAt  DateTime @default(now())
-  deletedAt DateTime?
-  leader   Member?  @relation("HomecellLeader", fields: [leaderId], references: [id])
-  overseer Member?  @relation("HomecellOverseer", fields: [overseerId], references: [id])
-  members  Member[] @relation("HomecellMembers")
+  createdAt  DateTime  @default(now())
+  deletedAt  DateTime?
+  leader     Member?   @relation("HomecellLeader", fields: [leaderId], references: [id])
+  overseer   Member?   @relation("HomecellOverseer", fields: [overseerId], references: [id])
+  members    Member[]  @relation("HomecellMembers")
 
-  programs Program[]
+  programs         Program[]
+  programTemplates ProgramTemplate[]
 
   @@index([deletedAt])
-  programTemplates ProgramTemplate[]
 }
 
 model MemberBio {
-  id        BigInt  @id @default(autoincrement())
+  id BigInt @id @default(autoincrement())
 
-  memberId  BigInt  @unique
-  bio       String  @db.Text
+  memberId BigInt @unique
+  bio      String @db.Text
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  member    Member   @relation(fields: [memberId], references: [id])
+  member Member @relation(fields: [memberId], references: [id])
 }
 
 //////////////////////////////////////////////////////
@@ -136,18 +163,18 @@ model MemberBio {
 //////////////////////////////////////////////////////
 
 model Ministry {
-  id          BigInt   @id @default(autoincrement())
+  id          BigInt           @id @default(autoincrement())
   name        String
-  description String? @db.Text
-  purpose String @default("Serving together with purpose and unity.")
+  description String?          @db.Text
+  purpose     String           @default("Serving together with purpose and unity.")
   leaderId    BigInt?
   overseerId  BigInt?
-  slug        String  @unique
-  createdAt   DateTime @default(now())
-  deletedAt DateTime?
-  leader   Member? @relation("MinistryLeader", fields: [leaderId], references: [id])
-  overseer Member? @relation("MinistryOverseer", fields: [overseerId], references: [id])
-  members  MemberMinistry[]
+  slug        String           @unique
+  createdAt   DateTime         @default(now())
+  deletedAt   DateTime?
+  leader      Member?          @relation("MinistryLeader", fields: [leaderId], references: [id])
+  overseer    Member?          @relation("MinistryOverseer", fields: [overseerId], references: [id])
+  members     MemberMinistry[]
 
   events EventMinistry[]
 
@@ -159,37 +186,37 @@ model Ministry {
 //////////////////////////////////////////////////////
 
 model ContentType {
-  id   BigInt @id @default(autoincrement())
-  name String @unique
+  id        BigInt    @id @default(autoincrement())
+  name      String    @unique
   deletedAt DateTime?
-  contents Content[]
+  contents  Content[]
 
   @@index([deletedAt])
 }
 
-
-/**UPDATE Content
-SET slug = CAST(id AS CHAR)
-WHERE slug IS NULL;
-**/
+/**
+ * UPDATE Content
+ * SET slug = CAST(id AS CHAR)
+ * WHERE slug IS NULL;
+ */
 model Content {
-  id          BigInt   @id @default(autoincrement())
+  id          BigInt      @id @default(autoincrement())
   title       String
-  slug String @unique //@default(cuid())
-  body        String @db.LongText
+  slug        String      @unique //@default(cuid())
+  body        String      @db.LongText
   typeId      BigInt
   authorId    BigInt?
   status      String
   publishedAt DateTime?
-  createdAt   DateTime @default(now())
-  deletedAt DateTime?
-  type   ContentType @relation(fields: [typeId], references: [id])
-  author Member?     @relation(fields: [authorId], references: [id])
+  createdAt   DateTime    @default(now())
+  deletedAt   DateTime?
+  type        ContentType @relation(fields: [typeId], references: [id])
+  author      Member?     @relation(fields: [authorId], references: [id])
 
   tags       ContentTag[]
   scriptures ScriptureRef[]
   seriesId   BigInt?
-  series     Series? @relation(fields: [seriesId], references: [id])
+  series     Series?        @relation(fields: [seriesId], references: [id])
 
   contentMedia ContentMedia[]
 
@@ -199,13 +226,13 @@ model Content {
 }
 
 model Media {
-  id   BigInt @id @default(autoincrement())
-  url  String @unique
-  type String
-  deletedAt DateTime?
-  events Event[]
+  id           BigInt         @id @default(autoincrement())
+  url          String         @unique
+  type         String
+  deletedAt    DateTime?
+  events       Event[]
   contentMedia ContentMedia[]
-  eventMedia EventMedia[]
+  eventMedia   EventMedia[]
 
   @@index([deletedAt])
 }
@@ -213,8 +240,8 @@ model Media {
 model ContentMedia {
   contentId BigInt
   mediaId   BigInt
-  content Content @relation(fields: [contentId], references: [id])
-  media   Media   @relation(fields: [mediaId], references: [id])
+  content   Content @relation(fields: [contentId], references: [id])
+  media     Media   @relation(fields: [mediaId], references: [id])
 
   @@id([contentId, mediaId])
 }
@@ -222,17 +249,17 @@ model ContentMedia {
 model EventMedia {
   eventId BigInt
   mediaId BigInt
-  event Event @relation(fields: [eventId], references: [id])
-  media Media @relation(fields: [mediaId], references: [id])
+  event   Event  @relation(fields: [eventId], references: [id])
+  media   Media  @relation(fields: [mediaId], references: [id])
 
   @@id([eventId, mediaId])
 }
 
 model Tag {
-  id   BigInt @id @default(autoincrement())
-  name String @unique
+  id        BigInt       @id @default(autoincrement())
+  name      String       @unique
   deletedAt DateTime?
-  contents ContentTag[]
+  contents  ContentTag[]
 
   @@index([deletedAt])
 }
@@ -240,20 +267,20 @@ model Tag {
 model ContentTag {
   contentId BigInt
   tagId     BigInt
-  content Content @relation(fields: [contentId], references: [id])
-  tag     Tag     @relation(fields: [tagId], references: [id])
+  content   Content @relation(fields: [contentId], references: [id])
+  tag       Tag     @relation(fields: [tagId], references: [id])
 
   @@id([contentId, tagId])
 }
 
 model Series {
-  id          BigInt   @id @default(autoincrement())
+  id          BigInt    @id @default(autoincrement())
   name        String
   description String?
-  slug        String?  @unique
-  createdAt   DateTime @default(now())
-  deletedAt DateTime?
-  contents Content[]
+  slug        String?   @unique
+  createdAt   DateTime  @default(now())
+  deletedAt   DateTime?
+  contents    Content[]
 
   @@index([deletedAt])
 }
@@ -263,7 +290,7 @@ model Series {
 //////////////////////////////////////////////////////
 
 model ScriptureRef {
-  id        BigInt @id @default(autoincrement())
+  id        BigInt    @id @default(autoincrement())
   contentId BigInt
   deletedAt DateTime?
 
@@ -284,31 +311,31 @@ model ScriptureRef {
 //////////////////////////////////////////////////////
 
 model EventType {
-  id   BigInt @id @default(autoincrement())
-  name String @unique
+  id        BigInt    @id @default(autoincrement())
+  name      String    @unique
   deletedAt DateTime?
-  events Event[]
+  events    Event[]
 
   @@index([deletedAt])
 }
 
 model Event {
-  id          BigInt   @id @default(autoincrement())
+  id          BigInt    @id @default(autoincrement())
   title       String
-  description String? @db.Text
+  description String?   @db.Text
   startTime   DateTime
   endTime     DateTime
   location    String?
-  slug        String  @unique
-  isCritical  Boolean  @default(false)
-  createdAt   DateTime @default(now())
-  deletedAt DateTime?
-  typeId BigInt
+  slug        String    @unique
+  isCritical  Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  deletedAt   DateTime?
+  typeId      BigInt
 
-  type        EventType @relation(fields: [typeId], references: [id])
-  media       Media[]
-  ministries  EventMinistry[]
-  eventMedia  EventMedia[]
+  type       EventType       @relation(fields: [typeId], references: [id])
+  media      Media[]
+  ministries EventMinistry[]
+  eventMedia EventMedia[]
 
   @@index([startTime, endTime])
   @@index([deletedAt])
@@ -329,26 +356,26 @@ model EventMinistry {
 //////////////////////////////////////////////////////
 
 model ProgramType {
-  id   BigInt @id @default(autoincrement())
-  name String @unique
-  deletedAt DateTime?
-  programs Program[]
+  id               BigInt            @id @default(autoincrement())
+  name             String            @unique
+  deletedAt        DateTime?
+  programs         Program[]
+  programTemplates ProgramTemplate[]
 
   @@index([deletedAt])
-  programTemplates ProgramTemplate[]
 }
 
 model Program {
-  id         BigInt   @id @default(autoincrement())
+  id         BigInt      @id @default(autoincrement())
   date       DateTime
   typeId     BigInt
-  slug       String @unique
+  slug       String      @unique
   homecellId BigInt?
-  location    String?
-  createdAt  DateTime @default(now())
-  deletedAt DateTime?
-  type     ProgramType @relation(fields: [typeId], references: [id])
-  homecell Homecell?   @relation(fields: [homecellId], references: [id])
+  location   String?
+  createdAt  DateTime    @default(now())
+  deletedAt  DateTime?
+  type       ProgramType @relation(fields: [typeId], references: [id])
+  homecell   Homecell?   @relation(fields: [homecellId], references: [id])
 
   items ProgramItem[]
 
@@ -356,14 +383,14 @@ model Program {
 }
 
 model ProgramItem {
-  id            BigInt @id @default(autoincrement())
+  id            BigInt    @id @default(autoincrement())
   programId     BigInt
   title         String
-  description   String? @db.Text
+  description   String?   @db.Text
   time          String?
   sequence      Int
   responsibleId BigInt?
-  deletedAt DateTime?
+  deletedAt     DateTime?
 
   program     Program @relation(fields: [programId], references: [id])
   responsible Member? @relation(fields: [responsibleId], references: [id])
@@ -373,11 +400,11 @@ model ProgramItem {
 }
 
 model ProgramTemplate {
-  id         BigInt   @id @default(autoincrement())
+  id         BigInt    @id @default(autoincrement())
   name       String
   typeId     BigInt
   homecellId BigInt?
-  createdAt  DateTime @default(now())
+  createdAt  DateTime  @default(now())
   deletedAt  DateTime?
 
   type     ProgramType @relation(fields: [typeId], references: [id])
@@ -390,10 +417,10 @@ model ProgramTemplate {
 }
 
 model ProgramTemplateItem {
-  id            BigInt @id @default(autoincrement())
+  id            BigInt    @id @default(autoincrement())
   templateId    BigInt
   title         String
-  description   String? @db.Text
+  description   String?   @db.Text
   time          String?
   sequence      Int
   responsibleId BigInt?
@@ -411,13 +438,13 @@ model ProgramTemplateItem {
 //////////////////////////////////////////////////////
 
 model Stream {
-  id        BigInt   @id @default(autoincrement())
+  id        BigInt           @id @default(autoincrement())
   title     String
-  slug      String @unique
-  isLive    Boolean  @default(false)
+  slug      String           @unique
+  isLive    Boolean          @default(false)
   startsAt  DateTime?
   endsAt    DateTime?
-  createdAt DateTime @default(now())
+  createdAt DateTime         @default(now())
   deletedAt DateTime?
   platforms StreamPlatform[]
 
@@ -425,10 +452,10 @@ model Stream {
 }
 
 model Platform {
-  id   BigInt @id @default(autoincrement())
-  name String @unique
-  url  String
-  deletedAt DateTime?
+  id              BigInt           @id @default(autoincrement())
+  name            String           @unique
+  url             String
+  deletedAt       DateTime?
   streamPlatforms StreamPlatform[]
 
   @@index([deletedAt])
@@ -437,8 +464,8 @@ model Platform {
 model StreamPlatform {
   streamId   BigInt
   platformId BigInt
-  stream   Stream   @relation(fields: [streamId], references: [id])
-  platform Platform @relation(fields: [platformId], references: [id])
+  stream     Stream   @relation(fields: [streamId], references: [id])
+  platform   Platform @relation(fields: [platformId], references: [id])
 
   @@id([streamId, platformId])
 }
@@ -448,19 +475,19 @@ model StreamPlatform {
 //////////////////////////////////////////////////////
 
 model Publication {
-  id          BigInt   @id @default(autoincrement())
+  id          BigInt    @id @default(autoincrement())
   title       String
   fileUrl     String
-  description String? @db.Text
+  description String?   @db.Text
   publishedAt DateTime?
-  createdAt   DateTime @default(now())
-  deletedAt DateTime?
+  createdAt   DateTime  @default(now())
+  deletedAt   DateTime?
 
   @@index([deletedAt])
 }
 
 model Session {
-  id          String   @id 
+  id        String   @id
   userId    BigInt
   createdAt DateTime @default(now())
   expiresAt DateTime
@@ -471,7 +498,7 @@ model Session {
 }
 
 model PasswordResetToken {
-  id          BigInt   @id @default(autoincrement())
+  id        BigInt   @id @default(autoincrement())
   email     String
   token     String   @unique
   expiresAt DateTime
@@ -479,29 +506,29 @@ model PasswordResetToken {
 }
 
 model PrayerRequest {
-  id          BigInt   @id @default(autoincrement())
+  id BigInt @id @default(autoincrement())
 
-  name              String?
-  phone             String?
-  email             String?
+  name  String?
+  phone String?
+  email String?
 
-  requestType       String?
-  prayerFor         String
-  request           String @db.Text
+  requestType String?
+  prayerFor   String
+  request     String  @db.Text
 
-  isUrgent          Boolean  @default(false)
-  shareWithElders   Boolean  @default(true)
+  isUrgent        Boolean @default(false)
+  shareWithElders Boolean @default(true)
 
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  status            PrayerRequestStatus @default(PENDING)
+  status PrayerRequestStatus @default(PENDING)
 }
 
 model PrayerWarrior {
   userId BigInt @id
 
-  user   User   @relation(fields: [userId], references: [id])
+  user User @relation(fields: [userId], references: [id])
 
   createdAt DateTime @default(now())
 
@@ -515,27 +542,27 @@ enum PrayerRequestStatus {
 }
 
 model Visitor {
-  id          BigInt   @id @default(autoincrement())
+  id BigInt @id @default(autoincrement())
 
-  name                 String
-  phone                String?
-  email                String?
+  name  String
+  phone String?
+  email String?
 
-  visitDate            DateTime
-  groupSize            String
+  visitDate DateTime
+  groupSize String
 
-  isChurchOfChrist     String?
-  language             String?
+  isChurchOfChrist String?
+  language         String?
 
-  hasSpecialNeeds      Boolean  @default(false)
-  specialNeedsDetails  String?
+  hasSpecialNeeds     Boolean @default(false)
+  specialNeedsDetails String?
 
-  message              String? @db.Text
+  message String? @db.Text
 
-  createdAt           DateTime @default(now())
-  updatedAt           DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  status              VisitorStatus @default(PENDING)
+  status VisitorStatus @default(PENDING)
 }
 
 enum VisitorStatus {
@@ -545,17 +572,17 @@ enum VisitorStatus {
 }
 
 model AttentionAction {
-  id          BigInt   @id @default(autoincrement())
+  id BigInt @id @default(autoincrement())
 
-  type          AttentionType
-  referenceId   String
+  type        AttentionType
+  referenceId String
 
-  action        String   // "PRAYED_FOR" | "ACKNOWLEDGED"
+  action String // "PRAYED_FOR" | "ACKNOWLEDGED"
 
   performedById BigInt
-  performedBy   Member   @relation(fields: [performedById], references: [id])
+  performedBy   Member @relation(fields: [performedById], references: [id])
 
-  createdAt     DateTime @default(now())
+  createdAt DateTime @default(now())
 
   @@index([referenceId, type])
   @@index([performedById])
@@ -567,18 +594,18 @@ enum AttentionType {
 }
 
 model AuditLog {
-  id          BigInt   @id @default(autoincrement())
+  id          BigInt  @id @default(autoincrement())
   userId      BigInt?
-  action      String   // CREATE, UPDATE, DELETE, PUBLISH, etc.
-  entity      String   // "Member", "Content", "Event"
+  action      String // CREATE, UPDATE, DELETE, PUBLISH, etc.
+  entity      String // "Member", "Content", "Event"
   entityId    String?
-  description String?  // human-readable summary
+  description String? // human-readable summary
 
-  before      Json?    // previous state
-  after       Json?    // new state
+  before Json? // previous state
+  after  Json? // new state
 
-  ipAddress   String?
-  userAgent   String?
+  ipAddress String?
+  userAgent String?
 
-  createdAt   DateTime @default(now())
+  createdAt DateTime @default(now())
 }

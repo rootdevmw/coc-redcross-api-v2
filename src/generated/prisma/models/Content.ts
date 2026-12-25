@@ -14,10 +14,10 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model Content
- * *UPDATE Content
- * SET slug = CAST(id AS CHAR)
- * WHERE slug IS NULL;
  * *
+ *  * UPDATE Content
+ *  * SET slug = CAST(id AS CHAR)
+ *  * WHERE slug IS NULL;
  */
 export type ContentModel = runtime.Types.Result.DefaultSelection<Prisma.$ContentPayload>
 

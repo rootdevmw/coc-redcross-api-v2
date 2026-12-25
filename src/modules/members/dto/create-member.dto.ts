@@ -9,8 +9,16 @@ import {
 } from 'class-validator';
 
 export class CreateMemberDto {
+  @IsOptional()
+  @IsString()
+  memberNumber?: string;
+
   @IsString()
   firstName!: string;
+
+  @IsOptional()
+  @IsString()
+  middleName?: string;
 
   @IsString()
   lastName!: string;
@@ -21,6 +29,106 @@ export class CreateMemberDto {
   @IsOptional()
   @IsString()
   phone?: string;
+
+  @IsOptional()
+  @IsString()
+  emailAddress?: string;
+
+  @IsOptional()
+  @IsString()
+  postalAddress?: string;
+
+  @IsOptional()
+  @IsString()
+  physicalAddress?: string;
+
+  @IsOptional()
+  @IsString()
+  dateOfBirthKnown?: string;
+
+  @IsOptional()
+  @IsString()
+  dateOfBirthText?: string;
+
+  @IsOptional()
+  @IsString()
+  baptismDateKnown?: string;
+
+  @IsOptional()
+  @IsString()
+  baptismDateText?: string;
+
+  @IsOptional()
+  @IsString()
+  maritalStatus?: string;
+
+  @IsOptional()
+  @IsString()
+  ownChildren?: string;
+
+  @IsOptional()
+  @IsString()
+  dependentChildren?: string;
+
+  @IsOptional()
+  @IsString()
+  employmentStatus?: string;
+
+  @IsOptional()
+  @IsString()
+  educationalQualifications?: string;
+
+  @IsOptional()
+  @IsString()
+  belongsToHomeCell?: string;
+
+  @IsOptional()
+  @IsString()
+  homeCellAffiliation?: string;
+
+  @IsOptional()
+  @IsString()
+  lastCongregation?: string;
+
+  @IsOptional()
+  @IsString()
+  joinedChurchDateKnown?: string;
+
+  @IsOptional()
+  @IsString()
+  joinedChurchDateText?: string;
+
+  @IsOptional()
+  @IsString()
+  homeVillage?: string;
+
+  @IsOptional()
+  @IsString()
+  traditionalAuthority?: string;
+
+  @IsOptional()
+  @IsString()
+  homeDistrict?: string;
+
+  @IsOptional()
+  @IsString()
+  nextOfKin?: string;
+
+  @IsOptional()
+  @IsString()
+  nextOfKinPhone?: string;
+
+  @IsOptional()
+  @IsString()
+  householdHeadName?: string;
+
+  @IsOptional()
+  @IsString()
+  householdHeadIsMember?: string;
+
+  @IsOptional()
+  @IsString()
+  householdHeadPhone?: string;
 
   @IsString()
   status!: string; // Visitor | Member

@@ -43,12 +43,39 @@ export type MemberMinAggregateOutputType = {
   userId: bigint | null
   prefix: string | null
   firstName: string | null
+  middleName: string | null
   lastName: string | null
+  memberNumber: string | null
   phone: string | null
+  emailAddress: string | null
+  postalAddress: string | null
+  physicalAddress: string | null
   status: string | null
   imageUrl: string | null
   baptized: boolean | null
   baptismDate: Date | null
+  baptismDateKnown: string | null
+  baptismDateText: string | null
+  dateOfBirthKnown: string | null
+  dateOfBirthText: string | null
+  maritalStatus: string | null
+  ownChildren: string | null
+  dependentChildren: string | null
+  employmentStatus: string | null
+  educationalQualifications: string | null
+  belongsToHomeCell: string | null
+  homeCellAffiliation: string | null
+  lastCongregation: string | null
+  joinedChurchDateKnown: string | null
+  joinedChurchDateText: string | null
+  homeVillage: string | null
+  traditionalAuthority: string | null
+  homeDistrict: string | null
+  nextOfKin: string | null
+  nextOfKinPhone: string | null
+  householdHeadName: string | null
+  householdHeadIsMember: string | null
+  householdHeadPhone: string | null
   location: string | null
   createdAt: Date | null
   deletedAt: Date | null
@@ -60,12 +87,39 @@ export type MemberMaxAggregateOutputType = {
   userId: bigint | null
   prefix: string | null
   firstName: string | null
+  middleName: string | null
   lastName: string | null
+  memberNumber: string | null
   phone: string | null
+  emailAddress: string | null
+  postalAddress: string | null
+  physicalAddress: string | null
   status: string | null
   imageUrl: string | null
   baptized: boolean | null
   baptismDate: Date | null
+  baptismDateKnown: string | null
+  baptismDateText: string | null
+  dateOfBirthKnown: string | null
+  dateOfBirthText: string | null
+  maritalStatus: string | null
+  ownChildren: string | null
+  dependentChildren: string | null
+  employmentStatus: string | null
+  educationalQualifications: string | null
+  belongsToHomeCell: string | null
+  homeCellAffiliation: string | null
+  lastCongregation: string | null
+  joinedChurchDateKnown: string | null
+  joinedChurchDateText: string | null
+  homeVillage: string | null
+  traditionalAuthority: string | null
+  homeDistrict: string | null
+  nextOfKin: string | null
+  nextOfKinPhone: string | null
+  householdHeadName: string | null
+  householdHeadIsMember: string | null
+  householdHeadPhone: string | null
   location: string | null
   createdAt: Date | null
   deletedAt: Date | null
@@ -77,12 +131,39 @@ export type MemberCountAggregateOutputType = {
   userId: number
   prefix: number
   firstName: number
+  middleName: number
   lastName: number
+  memberNumber: number
   phone: number
+  emailAddress: number
+  postalAddress: number
+  physicalAddress: number
   status: number
   imageUrl: number
   baptized: number
   baptismDate: number
+  baptismDateKnown: number
+  baptismDateText: number
+  dateOfBirthKnown: number
+  dateOfBirthText: number
+  maritalStatus: number
+  ownChildren: number
+  dependentChildren: number
+  employmentStatus: number
+  educationalQualifications: number
+  belongsToHomeCell: number
+  homeCellAffiliation: number
+  lastCongregation: number
+  joinedChurchDateKnown: number
+  joinedChurchDateText: number
+  homeVillage: number
+  traditionalAuthority: number
+  homeDistrict: number
+  nextOfKin: number
+  nextOfKinPhone: number
+  householdHeadName: number
+  householdHeadIsMember: number
+  householdHeadPhone: number
   location: number
   createdAt: number
   deletedAt: number
@@ -108,12 +189,39 @@ export type MemberMinAggregateInputType = {
   userId?: true
   prefix?: true
   firstName?: true
+  middleName?: true
   lastName?: true
+  memberNumber?: true
   phone?: true
+  emailAddress?: true
+  postalAddress?: true
+  physicalAddress?: true
   status?: true
   imageUrl?: true
   baptized?: true
   baptismDate?: true
+  baptismDateKnown?: true
+  baptismDateText?: true
+  dateOfBirthKnown?: true
+  dateOfBirthText?: true
+  maritalStatus?: true
+  ownChildren?: true
+  dependentChildren?: true
+  employmentStatus?: true
+  educationalQualifications?: true
+  belongsToHomeCell?: true
+  homeCellAffiliation?: true
+  lastCongregation?: true
+  joinedChurchDateKnown?: true
+  joinedChurchDateText?: true
+  homeVillage?: true
+  traditionalAuthority?: true
+  homeDistrict?: true
+  nextOfKin?: true
+  nextOfKinPhone?: true
+  householdHeadName?: true
+  householdHeadIsMember?: true
+  householdHeadPhone?: true
   location?: true
   createdAt?: true
   deletedAt?: true
@@ -125,12 +233,39 @@ export type MemberMaxAggregateInputType = {
   userId?: true
   prefix?: true
   firstName?: true
+  middleName?: true
   lastName?: true
+  memberNumber?: true
   phone?: true
+  emailAddress?: true
+  postalAddress?: true
+  physicalAddress?: true
   status?: true
   imageUrl?: true
   baptized?: true
   baptismDate?: true
+  baptismDateKnown?: true
+  baptismDateText?: true
+  dateOfBirthKnown?: true
+  dateOfBirthText?: true
+  maritalStatus?: true
+  ownChildren?: true
+  dependentChildren?: true
+  employmentStatus?: true
+  educationalQualifications?: true
+  belongsToHomeCell?: true
+  homeCellAffiliation?: true
+  lastCongregation?: true
+  joinedChurchDateKnown?: true
+  joinedChurchDateText?: true
+  homeVillage?: true
+  traditionalAuthority?: true
+  homeDistrict?: true
+  nextOfKin?: true
+  nextOfKinPhone?: true
+  householdHeadName?: true
+  householdHeadIsMember?: true
+  householdHeadPhone?: true
   location?: true
   createdAt?: true
   deletedAt?: true
@@ -142,12 +277,39 @@ export type MemberCountAggregateInputType = {
   userId?: true
   prefix?: true
   firstName?: true
+  middleName?: true
   lastName?: true
+  memberNumber?: true
   phone?: true
+  emailAddress?: true
+  postalAddress?: true
+  physicalAddress?: true
   status?: true
   imageUrl?: true
   baptized?: true
   baptismDate?: true
+  baptismDateKnown?: true
+  baptismDateText?: true
+  dateOfBirthKnown?: true
+  dateOfBirthText?: true
+  maritalStatus?: true
+  ownChildren?: true
+  dependentChildren?: true
+  employmentStatus?: true
+  educationalQualifications?: true
+  belongsToHomeCell?: true
+  homeCellAffiliation?: true
+  lastCongregation?: true
+  joinedChurchDateKnown?: true
+  joinedChurchDateText?: true
+  homeVillage?: true
+  traditionalAuthority?: true
+  homeDistrict?: true
+  nextOfKin?: true
+  nextOfKinPhone?: true
+  householdHeadName?: true
+  householdHeadIsMember?: true
+  householdHeadPhone?: true
   location?: true
   createdAt?: true
   deletedAt?: true
@@ -246,12 +408,39 @@ export type MemberGroupByOutputType = {
   userId: bigint | null
   prefix: string
   firstName: string
+  middleName: string | null
   lastName: string
+  memberNumber: string | null
   phone: string | null
+  emailAddress: string | null
+  postalAddress: string | null
+  physicalAddress: string | null
   status: string
   imageUrl: string | null
   baptized: boolean
   baptismDate: Date | null
+  baptismDateKnown: string | null
+  baptismDateText: string | null
+  dateOfBirthKnown: string | null
+  dateOfBirthText: string | null
+  maritalStatus: string | null
+  ownChildren: string | null
+  dependentChildren: string | null
+  employmentStatus: string | null
+  educationalQualifications: string | null
+  belongsToHomeCell: string | null
+  homeCellAffiliation: string | null
+  lastCongregation: string | null
+  joinedChurchDateKnown: string | null
+  joinedChurchDateText: string | null
+  homeVillage: string | null
+  traditionalAuthority: string | null
+  homeDistrict: string | null
+  nextOfKin: string | null
+  nextOfKinPhone: string | null
+  householdHeadName: string | null
+  householdHeadIsMember: string | null
+  householdHeadPhone: string | null
   location: string | null
   createdAt: Date
   deletedAt: Date | null
@@ -286,12 +475,39 @@ export type MemberWhereInput = {
   userId?: Prisma.BigIntNullableFilter<"Member"> | bigint | number | null
   prefix?: Prisma.StringFilter<"Member"> | string
   firstName?: Prisma.StringFilter<"Member"> | string
+  middleName?: Prisma.StringNullableFilter<"Member"> | string | null
   lastName?: Prisma.StringFilter<"Member"> | string
+  memberNumber?: Prisma.StringNullableFilter<"Member"> | string | null
   phone?: Prisma.StringNullableFilter<"Member"> | string | null
+  emailAddress?: Prisma.StringNullableFilter<"Member"> | string | null
+  postalAddress?: Prisma.StringNullableFilter<"Member"> | string | null
+  physicalAddress?: Prisma.StringNullableFilter<"Member"> | string | null
   status?: Prisma.StringFilter<"Member"> | string
   imageUrl?: Prisma.StringNullableFilter<"Member"> | string | null
   baptized?: Prisma.BoolFilter<"Member"> | boolean
   baptismDate?: Prisma.DateTimeNullableFilter<"Member"> | Date | string | null
+  baptismDateKnown?: Prisma.StringNullableFilter<"Member"> | string | null
+  baptismDateText?: Prisma.StringNullableFilter<"Member"> | string | null
+  dateOfBirthKnown?: Prisma.StringNullableFilter<"Member"> | string | null
+  dateOfBirthText?: Prisma.StringNullableFilter<"Member"> | string | null
+  maritalStatus?: Prisma.StringNullableFilter<"Member"> | string | null
+  ownChildren?: Prisma.StringNullableFilter<"Member"> | string | null
+  dependentChildren?: Prisma.StringNullableFilter<"Member"> | string | null
+  employmentStatus?: Prisma.StringNullableFilter<"Member"> | string | null
+  educationalQualifications?: Prisma.StringNullableFilter<"Member"> | string | null
+  belongsToHomeCell?: Prisma.StringNullableFilter<"Member"> | string | null
+  homeCellAffiliation?: Prisma.StringNullableFilter<"Member"> | string | null
+  lastCongregation?: Prisma.StringNullableFilter<"Member"> | string | null
+  joinedChurchDateKnown?: Prisma.StringNullableFilter<"Member"> | string | null
+  joinedChurchDateText?: Prisma.StringNullableFilter<"Member"> | string | null
+  homeVillage?: Prisma.StringNullableFilter<"Member"> | string | null
+  traditionalAuthority?: Prisma.StringNullableFilter<"Member"> | string | null
+  homeDistrict?: Prisma.StringNullableFilter<"Member"> | string | null
+  nextOfKin?: Prisma.StringNullableFilter<"Member"> | string | null
+  nextOfKinPhone?: Prisma.StringNullableFilter<"Member"> | string | null
+  householdHeadName?: Prisma.StringNullableFilter<"Member"> | string | null
+  householdHeadIsMember?: Prisma.StringNullableFilter<"Member"> | string | null
+  householdHeadPhone?: Prisma.StringNullableFilter<"Member"> | string | null
   location?: Prisma.StringNullableFilter<"Member"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Member"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Member"> | Date | string | null
@@ -315,12 +531,39 @@ export type MemberOrderByWithRelationInput = {
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
   prefix?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
+  middleName?: Prisma.SortOrderInput | Prisma.SortOrder
   lastName?: Prisma.SortOrder
+  memberNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  emailAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  postalAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  physicalAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   baptized?: Prisma.SortOrder
   baptismDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  baptismDateKnown?: Prisma.SortOrderInput | Prisma.SortOrder
+  baptismDateText?: Prisma.SortOrderInput | Prisma.SortOrder
+  dateOfBirthKnown?: Prisma.SortOrderInput | Prisma.SortOrder
+  dateOfBirthText?: Prisma.SortOrderInput | Prisma.SortOrder
+  maritalStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  ownChildren?: Prisma.SortOrderInput | Prisma.SortOrder
+  dependentChildren?: Prisma.SortOrderInput | Prisma.SortOrder
+  employmentStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  educationalQualifications?: Prisma.SortOrderInput | Prisma.SortOrder
+  belongsToHomeCell?: Prisma.SortOrderInput | Prisma.SortOrder
+  homeCellAffiliation?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastCongregation?: Prisma.SortOrderInput | Prisma.SortOrder
+  joinedChurchDateKnown?: Prisma.SortOrderInput | Prisma.SortOrder
+  joinedChurchDateText?: Prisma.SortOrderInput | Prisma.SortOrder
+  homeVillage?: Prisma.SortOrderInput | Prisma.SortOrder
+  traditionalAuthority?: Prisma.SortOrderInput | Prisma.SortOrder
+  homeDistrict?: Prisma.SortOrderInput | Prisma.SortOrder
+  nextOfKin?: Prisma.SortOrderInput | Prisma.SortOrder
+  nextOfKinPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  householdHeadName?: Prisma.SortOrderInput | Prisma.SortOrder
+  householdHeadIsMember?: Prisma.SortOrderInput | Prisma.SortOrder
+  householdHeadPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -343,17 +586,44 @@ export type MemberOrderByWithRelationInput = {
 export type MemberWhereUniqueInput = Prisma.AtLeast<{
   id?: bigint | number
   userId?: bigint | number
+  memberNumber?: string
   AND?: Prisma.MemberWhereInput | Prisma.MemberWhereInput[]
   OR?: Prisma.MemberWhereInput[]
   NOT?: Prisma.MemberWhereInput | Prisma.MemberWhereInput[]
   prefix?: Prisma.StringFilter<"Member"> | string
   firstName?: Prisma.StringFilter<"Member"> | string
+  middleName?: Prisma.StringNullableFilter<"Member"> | string | null
   lastName?: Prisma.StringFilter<"Member"> | string
   phone?: Prisma.StringNullableFilter<"Member"> | string | null
+  emailAddress?: Prisma.StringNullableFilter<"Member"> | string | null
+  postalAddress?: Prisma.StringNullableFilter<"Member"> | string | null
+  physicalAddress?: Prisma.StringNullableFilter<"Member"> | string | null
   status?: Prisma.StringFilter<"Member"> | string
   imageUrl?: Prisma.StringNullableFilter<"Member"> | string | null
   baptized?: Prisma.BoolFilter<"Member"> | boolean
   baptismDate?: Prisma.DateTimeNullableFilter<"Member"> | Date | string | null
+  baptismDateKnown?: Prisma.StringNullableFilter<"Member"> | string | null
+  baptismDateText?: Prisma.StringNullableFilter<"Member"> | string | null
+  dateOfBirthKnown?: Prisma.StringNullableFilter<"Member"> | string | null
+  dateOfBirthText?: Prisma.StringNullableFilter<"Member"> | string | null
+  maritalStatus?: Prisma.StringNullableFilter<"Member"> | string | null
+  ownChildren?: Prisma.StringNullableFilter<"Member"> | string | null
+  dependentChildren?: Prisma.StringNullableFilter<"Member"> | string | null
+  employmentStatus?: Prisma.StringNullableFilter<"Member"> | string | null
+  educationalQualifications?: Prisma.StringNullableFilter<"Member"> | string | null
+  belongsToHomeCell?: Prisma.StringNullableFilter<"Member"> | string | null
+  homeCellAffiliation?: Prisma.StringNullableFilter<"Member"> | string | null
+  lastCongregation?: Prisma.StringNullableFilter<"Member"> | string | null
+  joinedChurchDateKnown?: Prisma.StringNullableFilter<"Member"> | string | null
+  joinedChurchDateText?: Prisma.StringNullableFilter<"Member"> | string | null
+  homeVillage?: Prisma.StringNullableFilter<"Member"> | string | null
+  traditionalAuthority?: Prisma.StringNullableFilter<"Member"> | string | null
+  homeDistrict?: Prisma.StringNullableFilter<"Member"> | string | null
+  nextOfKin?: Prisma.StringNullableFilter<"Member"> | string | null
+  nextOfKinPhone?: Prisma.StringNullableFilter<"Member"> | string | null
+  householdHeadName?: Prisma.StringNullableFilter<"Member"> | string | null
+  householdHeadIsMember?: Prisma.StringNullableFilter<"Member"> | string | null
+  householdHeadPhone?: Prisma.StringNullableFilter<"Member"> | string | null
   location?: Prisma.StringNullableFilter<"Member"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Member"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Member"> | Date | string | null
@@ -370,19 +640,46 @@ export type MemberWhereUniqueInput = Prisma.AtLeast<{
   programTemplateItems?: Prisma.ProgramTemplateItemListRelationFilter
   attentionActions?: Prisma.AttentionActionListRelationFilter
   bio?: Prisma.XOR<Prisma.MemberBioNullableScalarRelationFilter, Prisma.MemberBioWhereInput> | null
-}, "id" | "userId">
+}, "id" | "userId" | "memberNumber">
 
 export type MemberOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
   prefix?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
+  middleName?: Prisma.SortOrderInput | Prisma.SortOrder
   lastName?: Prisma.SortOrder
+  memberNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  emailAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  postalAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  physicalAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   baptized?: Prisma.SortOrder
   baptismDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  baptismDateKnown?: Prisma.SortOrderInput | Prisma.SortOrder
+  baptismDateText?: Prisma.SortOrderInput | Prisma.SortOrder
+  dateOfBirthKnown?: Prisma.SortOrderInput | Prisma.SortOrder
+  dateOfBirthText?: Prisma.SortOrderInput | Prisma.SortOrder
+  maritalStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  ownChildren?: Prisma.SortOrderInput | Prisma.SortOrder
+  dependentChildren?: Prisma.SortOrderInput | Prisma.SortOrder
+  employmentStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  educationalQualifications?: Prisma.SortOrderInput | Prisma.SortOrder
+  belongsToHomeCell?: Prisma.SortOrderInput | Prisma.SortOrder
+  homeCellAffiliation?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastCongregation?: Prisma.SortOrderInput | Prisma.SortOrder
+  joinedChurchDateKnown?: Prisma.SortOrderInput | Prisma.SortOrder
+  joinedChurchDateText?: Prisma.SortOrderInput | Prisma.SortOrder
+  homeVillage?: Prisma.SortOrderInput | Prisma.SortOrder
+  traditionalAuthority?: Prisma.SortOrderInput | Prisma.SortOrder
+  homeDistrict?: Prisma.SortOrderInput | Prisma.SortOrder
+  nextOfKin?: Prisma.SortOrderInput | Prisma.SortOrder
+  nextOfKinPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  householdHeadName?: Prisma.SortOrderInput | Prisma.SortOrder
+  householdHeadIsMember?: Prisma.SortOrderInput | Prisma.SortOrder
+  householdHeadPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -402,12 +699,39 @@ export type MemberScalarWhereWithAggregatesInput = {
   userId?: Prisma.BigIntNullableWithAggregatesFilter<"Member"> | bigint | number | null
   prefix?: Prisma.StringWithAggregatesFilter<"Member"> | string
   firstName?: Prisma.StringWithAggregatesFilter<"Member"> | string
+  middleName?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
   lastName?: Prisma.StringWithAggregatesFilter<"Member"> | string
+  memberNumber?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
   phone?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  emailAddress?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  postalAddress?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  physicalAddress?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
   status?: Prisma.StringWithAggregatesFilter<"Member"> | string
   imageUrl?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
   baptized?: Prisma.BoolWithAggregatesFilter<"Member"> | boolean
   baptismDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Member"> | Date | string | null
+  baptismDateKnown?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  baptismDateText?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  dateOfBirthKnown?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  dateOfBirthText?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  maritalStatus?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  ownChildren?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  dependentChildren?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  employmentStatus?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  educationalQualifications?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  belongsToHomeCell?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  homeCellAffiliation?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  lastCongregation?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  joinedChurchDateKnown?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  joinedChurchDateText?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  homeVillage?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  traditionalAuthority?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  homeDistrict?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  nextOfKin?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  nextOfKinPhone?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  householdHeadName?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  householdHeadIsMember?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  householdHeadPhone?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
   location?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Member"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Member"> | Date | string | null
@@ -418,12 +742,39 @@ export type MemberCreateInput = {
   id?: bigint | number
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -446,12 +797,39 @@ export type MemberUncheckedCreateInput = {
   userId?: bigint | number | null
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -472,12 +850,39 @@ export type MemberUpdateInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -500,12 +905,39 @@ export type MemberUncheckedUpdateInput = {
   userId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -527,12 +959,39 @@ export type MemberCreateManyInput = {
   userId?: bigint | number | null
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -543,12 +1002,39 @@ export type MemberUpdateManyMutationInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -559,12 +1045,39 @@ export type MemberUncheckedUpdateManyInput = {
   userId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -587,12 +1100,39 @@ export type MemberCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   prefix?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
+  middleName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
+  memberNumber?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  emailAddress?: Prisma.SortOrder
+  postalAddress?: Prisma.SortOrder
+  physicalAddress?: Prisma.SortOrder
   status?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   baptized?: Prisma.SortOrder
   baptismDate?: Prisma.SortOrder
+  baptismDateKnown?: Prisma.SortOrder
+  baptismDateText?: Prisma.SortOrder
+  dateOfBirthKnown?: Prisma.SortOrder
+  dateOfBirthText?: Prisma.SortOrder
+  maritalStatus?: Prisma.SortOrder
+  ownChildren?: Prisma.SortOrder
+  dependentChildren?: Prisma.SortOrder
+  employmentStatus?: Prisma.SortOrder
+  educationalQualifications?: Prisma.SortOrder
+  belongsToHomeCell?: Prisma.SortOrder
+  homeCellAffiliation?: Prisma.SortOrder
+  lastCongregation?: Prisma.SortOrder
+  joinedChurchDateKnown?: Prisma.SortOrder
+  joinedChurchDateText?: Prisma.SortOrder
+  homeVillage?: Prisma.SortOrder
+  traditionalAuthority?: Prisma.SortOrder
+  homeDistrict?: Prisma.SortOrder
+  nextOfKin?: Prisma.SortOrder
+  nextOfKinPhone?: Prisma.SortOrder
+  householdHeadName?: Prisma.SortOrder
+  householdHeadIsMember?: Prisma.SortOrder
+  householdHeadPhone?: Prisma.SortOrder
   location?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -610,12 +1150,39 @@ export type MemberMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   prefix?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
+  middleName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
+  memberNumber?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  emailAddress?: Prisma.SortOrder
+  postalAddress?: Prisma.SortOrder
+  physicalAddress?: Prisma.SortOrder
   status?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   baptized?: Prisma.SortOrder
   baptismDate?: Prisma.SortOrder
+  baptismDateKnown?: Prisma.SortOrder
+  baptismDateText?: Prisma.SortOrder
+  dateOfBirthKnown?: Prisma.SortOrder
+  dateOfBirthText?: Prisma.SortOrder
+  maritalStatus?: Prisma.SortOrder
+  ownChildren?: Prisma.SortOrder
+  dependentChildren?: Prisma.SortOrder
+  employmentStatus?: Prisma.SortOrder
+  educationalQualifications?: Prisma.SortOrder
+  belongsToHomeCell?: Prisma.SortOrder
+  homeCellAffiliation?: Prisma.SortOrder
+  lastCongregation?: Prisma.SortOrder
+  joinedChurchDateKnown?: Prisma.SortOrder
+  joinedChurchDateText?: Prisma.SortOrder
+  homeVillage?: Prisma.SortOrder
+  traditionalAuthority?: Prisma.SortOrder
+  homeDistrict?: Prisma.SortOrder
+  nextOfKin?: Prisma.SortOrder
+  nextOfKinPhone?: Prisma.SortOrder
+  householdHeadName?: Prisma.SortOrder
+  householdHeadIsMember?: Prisma.SortOrder
+  householdHeadPhone?: Prisma.SortOrder
   location?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -627,12 +1194,39 @@ export type MemberMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   prefix?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
+  middleName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
+  memberNumber?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  emailAddress?: Prisma.SortOrder
+  postalAddress?: Prisma.SortOrder
+  physicalAddress?: Prisma.SortOrder
   status?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   baptized?: Prisma.SortOrder
   baptismDate?: Prisma.SortOrder
+  baptismDateKnown?: Prisma.SortOrder
+  baptismDateText?: Prisma.SortOrder
+  dateOfBirthKnown?: Prisma.SortOrder
+  dateOfBirthText?: Prisma.SortOrder
+  maritalStatus?: Prisma.SortOrder
+  ownChildren?: Prisma.SortOrder
+  dependentChildren?: Prisma.SortOrder
+  employmentStatus?: Prisma.SortOrder
+  educationalQualifications?: Prisma.SortOrder
+  belongsToHomeCell?: Prisma.SortOrder
+  homeCellAffiliation?: Prisma.SortOrder
+  lastCongregation?: Prisma.SortOrder
+  joinedChurchDateKnown?: Prisma.SortOrder
+  joinedChurchDateText?: Prisma.SortOrder
+  homeVillage?: Prisma.SortOrder
+  traditionalAuthority?: Prisma.SortOrder
+  homeDistrict?: Prisma.SortOrder
+  nextOfKin?: Prisma.SortOrder
+  nextOfKinPhone?: Prisma.SortOrder
+  householdHeadName?: Prisma.SortOrder
+  householdHeadIsMember?: Prisma.SortOrder
+  householdHeadPhone?: Prisma.SortOrder
   location?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -908,12 +1502,39 @@ export type MemberCreateWithoutUserInput = {
   id?: bigint | number
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -934,12 +1555,39 @@ export type MemberUncheckedCreateWithoutUserInput = {
   id?: bigint | number
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -976,12 +1624,39 @@ export type MemberUpdateWithoutUserInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1002,12 +1677,39 @@ export type MemberUncheckedUpdateWithoutUserInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1028,12 +1730,39 @@ export type MemberCreateWithoutMinistriesInput = {
   id?: bigint | number
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -1055,12 +1784,39 @@ export type MemberUncheckedCreateWithoutMinistriesInput = {
   userId?: bigint | number | null
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -1096,12 +1852,39 @@ export type MemberUpdateWithoutMinistriesInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1123,12 +1906,39 @@ export type MemberUncheckedUpdateWithoutMinistriesInput = {
   userId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1148,12 +1958,39 @@ export type MemberCreateWithoutLeadingHomecellsInput = {
   id?: bigint | number
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -1175,12 +2012,39 @@ export type MemberUncheckedCreateWithoutLeadingHomecellsInput = {
   userId?: bigint | number | null
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -1205,12 +2069,39 @@ export type MemberCreateWithoutHomecellsInput = {
   id?: bigint | number
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -1232,12 +2123,39 @@ export type MemberUncheckedCreateWithoutHomecellsInput = {
   userId?: bigint | number | null
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -1262,12 +2180,39 @@ export type MemberCreateWithoutHomecellInput = {
   id?: bigint | number
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -1289,12 +2234,39 @@ export type MemberUncheckedCreateWithoutHomecellInput = {
   userId?: bigint | number | null
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -1335,12 +2307,39 @@ export type MemberUpdateWithoutLeadingHomecellsInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1362,12 +2361,39 @@ export type MemberUncheckedUpdateWithoutLeadingHomecellsInput = {
   userId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1398,12 +2424,39 @@ export type MemberUpdateWithoutHomecellsInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1425,12 +2478,39 @@ export type MemberUncheckedUpdateWithoutHomecellsInput = {
   userId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1470,12 +2550,39 @@ export type MemberScalarWhereInput = {
   userId?: Prisma.BigIntNullableFilter<"Member"> | bigint | number | null
   prefix?: Prisma.StringFilter<"Member"> | string
   firstName?: Prisma.StringFilter<"Member"> | string
+  middleName?: Prisma.StringNullableFilter<"Member"> | string | null
   lastName?: Prisma.StringFilter<"Member"> | string
+  memberNumber?: Prisma.StringNullableFilter<"Member"> | string | null
   phone?: Prisma.StringNullableFilter<"Member"> | string | null
+  emailAddress?: Prisma.StringNullableFilter<"Member"> | string | null
+  postalAddress?: Prisma.StringNullableFilter<"Member"> | string | null
+  physicalAddress?: Prisma.StringNullableFilter<"Member"> | string | null
   status?: Prisma.StringFilter<"Member"> | string
   imageUrl?: Prisma.StringNullableFilter<"Member"> | string | null
   baptized?: Prisma.BoolFilter<"Member"> | boolean
   baptismDate?: Prisma.DateTimeNullableFilter<"Member"> | Date | string | null
+  baptismDateKnown?: Prisma.StringNullableFilter<"Member"> | string | null
+  baptismDateText?: Prisma.StringNullableFilter<"Member"> | string | null
+  dateOfBirthKnown?: Prisma.StringNullableFilter<"Member"> | string | null
+  dateOfBirthText?: Prisma.StringNullableFilter<"Member"> | string | null
+  maritalStatus?: Prisma.StringNullableFilter<"Member"> | string | null
+  ownChildren?: Prisma.StringNullableFilter<"Member"> | string | null
+  dependentChildren?: Prisma.StringNullableFilter<"Member"> | string | null
+  employmentStatus?: Prisma.StringNullableFilter<"Member"> | string | null
+  educationalQualifications?: Prisma.StringNullableFilter<"Member"> | string | null
+  belongsToHomeCell?: Prisma.StringNullableFilter<"Member"> | string | null
+  homeCellAffiliation?: Prisma.StringNullableFilter<"Member"> | string | null
+  lastCongregation?: Prisma.StringNullableFilter<"Member"> | string | null
+  joinedChurchDateKnown?: Prisma.StringNullableFilter<"Member"> | string | null
+  joinedChurchDateText?: Prisma.StringNullableFilter<"Member"> | string | null
+  homeVillage?: Prisma.StringNullableFilter<"Member"> | string | null
+  traditionalAuthority?: Prisma.StringNullableFilter<"Member"> | string | null
+  homeDistrict?: Prisma.StringNullableFilter<"Member"> | string | null
+  nextOfKin?: Prisma.StringNullableFilter<"Member"> | string | null
+  nextOfKinPhone?: Prisma.StringNullableFilter<"Member"> | string | null
+  householdHeadName?: Prisma.StringNullableFilter<"Member"> | string | null
+  householdHeadIsMember?: Prisma.StringNullableFilter<"Member"> | string | null
+  householdHeadPhone?: Prisma.StringNullableFilter<"Member"> | string | null
   location?: Prisma.StringNullableFilter<"Member"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Member"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Member"> | Date | string | null
@@ -1486,12 +2593,39 @@ export type MemberCreateWithoutBioInput = {
   id?: bigint | number
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -1513,12 +2647,39 @@ export type MemberUncheckedCreateWithoutBioInput = {
   userId?: bigint | number | null
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -1554,12 +2715,39 @@ export type MemberUpdateWithoutBioInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1581,12 +2769,39 @@ export type MemberUncheckedUpdateWithoutBioInput = {
   userId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1606,12 +2821,39 @@ export type MemberCreateWithoutLeadingMinistriesInput = {
   id?: bigint | number
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -1633,12 +2875,39 @@ export type MemberUncheckedCreateWithoutLeadingMinistriesInput = {
   userId?: bigint | number | null
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -1663,12 +2932,39 @@ export type MemberCreateWithoutOverseeingMinistriesInput = {
   id?: bigint | number
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -1690,12 +2986,39 @@ export type MemberUncheckedCreateWithoutOverseeingMinistriesInput = {
   userId?: bigint | number | null
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -1731,12 +3054,39 @@ export type MemberUpdateWithoutLeadingMinistriesInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1758,12 +3108,39 @@ export type MemberUncheckedUpdateWithoutLeadingMinistriesInput = {
   userId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1794,12 +3171,39 @@ export type MemberUpdateWithoutOverseeingMinistriesInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1821,12 +3225,39 @@ export type MemberUncheckedUpdateWithoutOverseeingMinistriesInput = {
   userId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1846,12 +3277,39 @@ export type MemberCreateWithoutContentsInput = {
   id?: bigint | number
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -1873,12 +3331,39 @@ export type MemberUncheckedCreateWithoutContentsInput = {
   userId?: bigint | number | null
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -1914,12 +3399,39 @@ export type MemberUpdateWithoutContentsInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1941,12 +3453,39 @@ export type MemberUncheckedUpdateWithoutContentsInput = {
   userId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1966,12 +3505,39 @@ export type MemberCreateWithoutProgramItemsInput = {
   id?: bigint | number
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -1993,12 +3559,39 @@ export type MemberUncheckedCreateWithoutProgramItemsInput = {
   userId?: bigint | number | null
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -2034,12 +3627,39 @@ export type MemberUpdateWithoutProgramItemsInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2061,12 +3681,39 @@ export type MemberUncheckedUpdateWithoutProgramItemsInput = {
   userId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2086,12 +3733,39 @@ export type MemberCreateWithoutProgramTemplateItemsInput = {
   id?: bigint | number
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -2113,12 +3787,39 @@ export type MemberUncheckedCreateWithoutProgramTemplateItemsInput = {
   userId?: bigint | number | null
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -2154,12 +3855,39 @@ export type MemberUpdateWithoutProgramTemplateItemsInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2181,12 +3909,39 @@ export type MemberUncheckedUpdateWithoutProgramTemplateItemsInput = {
   userId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2206,12 +3961,39 @@ export type MemberCreateWithoutAttentionActionsInput = {
   id?: bigint | number
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -2233,12 +4015,39 @@ export type MemberUncheckedCreateWithoutAttentionActionsInput = {
   userId?: bigint | number | null
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -2274,12 +4083,39 @@ export type MemberUpdateWithoutAttentionActionsInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2301,12 +4137,39 @@ export type MemberUncheckedUpdateWithoutAttentionActionsInput = {
   userId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2327,12 +4190,39 @@ export type MemberCreateManyHomecellInput = {
   userId?: bigint | number | null
   prefix: string
   firstName: string
+  middleName?: string | null
   lastName: string
+  memberNumber?: string | null
   phone?: string | null
+  emailAddress?: string | null
+  postalAddress?: string | null
+  physicalAddress?: string | null
   status: string
   imageUrl?: string | null
   baptized?: boolean
   baptismDate?: Date | string | null
+  baptismDateKnown?: string | null
+  baptismDateText?: string | null
+  dateOfBirthKnown?: string | null
+  dateOfBirthText?: string | null
+  maritalStatus?: string | null
+  ownChildren?: string | null
+  dependentChildren?: string | null
+  employmentStatus?: string | null
+  educationalQualifications?: string | null
+  belongsToHomeCell?: string | null
+  homeCellAffiliation?: string | null
+  lastCongregation?: string | null
+  joinedChurchDateKnown?: string | null
+  joinedChurchDateText?: string | null
+  homeVillage?: string | null
+  traditionalAuthority?: string | null
+  homeDistrict?: string | null
+  nextOfKin?: string | null
+  nextOfKinPhone?: string | null
+  householdHeadName?: string | null
+  householdHeadIsMember?: string | null
+  householdHeadPhone?: string | null
   location?: string | null
   createdAt?: Date | string
   deletedAt?: Date | string | null
@@ -2342,12 +4232,39 @@ export type MemberUpdateWithoutHomecellInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2369,12 +4286,39 @@ export type MemberUncheckedUpdateWithoutHomecellInput = {
   userId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2395,12 +4339,39 @@ export type MemberUncheckedUpdateManyWithoutHomecellInput = {
   userId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  physicalAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baptized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baptismDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  baptismDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baptismDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirthText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dependentChildren?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationalQualifications?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  belongsToHomeCell?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeCellAffiliation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastCongregation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateKnown?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedChurchDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeVillage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  traditionalAuthority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homeDistrict?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nextOfKinPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadIsMember?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  householdHeadPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2514,12 +4485,39 @@ export type MemberSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   userId?: boolean
   prefix?: boolean
   firstName?: boolean
+  middleName?: boolean
   lastName?: boolean
+  memberNumber?: boolean
   phone?: boolean
+  emailAddress?: boolean
+  postalAddress?: boolean
+  physicalAddress?: boolean
   status?: boolean
   imageUrl?: boolean
   baptized?: boolean
   baptismDate?: boolean
+  baptismDateKnown?: boolean
+  baptismDateText?: boolean
+  dateOfBirthKnown?: boolean
+  dateOfBirthText?: boolean
+  maritalStatus?: boolean
+  ownChildren?: boolean
+  dependentChildren?: boolean
+  employmentStatus?: boolean
+  educationalQualifications?: boolean
+  belongsToHomeCell?: boolean
+  homeCellAffiliation?: boolean
+  lastCongregation?: boolean
+  joinedChurchDateKnown?: boolean
+  joinedChurchDateText?: boolean
+  homeVillage?: boolean
+  traditionalAuthority?: boolean
+  homeDistrict?: boolean
+  nextOfKin?: boolean
+  nextOfKinPhone?: boolean
+  householdHeadName?: boolean
+  householdHeadIsMember?: boolean
+  householdHeadPhone?: boolean
   location?: boolean
   createdAt?: boolean
   deletedAt?: boolean
@@ -2546,19 +4544,46 @@ export type MemberSelectScalar = {
   userId?: boolean
   prefix?: boolean
   firstName?: boolean
+  middleName?: boolean
   lastName?: boolean
+  memberNumber?: boolean
   phone?: boolean
+  emailAddress?: boolean
+  postalAddress?: boolean
+  physicalAddress?: boolean
   status?: boolean
   imageUrl?: boolean
   baptized?: boolean
   baptismDate?: boolean
+  baptismDateKnown?: boolean
+  baptismDateText?: boolean
+  dateOfBirthKnown?: boolean
+  dateOfBirthText?: boolean
+  maritalStatus?: boolean
+  ownChildren?: boolean
+  dependentChildren?: boolean
+  employmentStatus?: boolean
+  educationalQualifications?: boolean
+  belongsToHomeCell?: boolean
+  homeCellAffiliation?: boolean
+  lastCongregation?: boolean
+  joinedChurchDateKnown?: boolean
+  joinedChurchDateText?: boolean
+  homeVillage?: boolean
+  traditionalAuthority?: boolean
+  homeDistrict?: boolean
+  nextOfKin?: boolean
+  nextOfKinPhone?: boolean
+  householdHeadName?: boolean
+  householdHeadIsMember?: boolean
+  householdHeadPhone?: boolean
   location?: boolean
   createdAt?: boolean
   deletedAt?: boolean
   homecellId?: boolean
 }
 
-export type MemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "prefix" | "firstName" | "lastName" | "phone" | "status" | "imageUrl" | "baptized" | "baptismDate" | "location" | "createdAt" | "deletedAt" | "homecellId", ExtArgs["result"]["member"]>
+export type MemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "prefix" | "firstName" | "middleName" | "lastName" | "memberNumber" | "phone" | "emailAddress" | "postalAddress" | "physicalAddress" | "status" | "imageUrl" | "baptized" | "baptismDate" | "baptismDateKnown" | "baptismDateText" | "dateOfBirthKnown" | "dateOfBirthText" | "maritalStatus" | "ownChildren" | "dependentChildren" | "employmentStatus" | "educationalQualifications" | "belongsToHomeCell" | "homeCellAffiliation" | "lastCongregation" | "joinedChurchDateKnown" | "joinedChurchDateText" | "homeVillage" | "traditionalAuthority" | "homeDistrict" | "nextOfKin" | "nextOfKinPhone" | "householdHeadName" | "householdHeadIsMember" | "householdHeadPhone" | "location" | "createdAt" | "deletedAt" | "homecellId", ExtArgs["result"]["member"]>
 export type MemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.Member$userArgs<ExtArgs>
   ministries?: boolean | Prisma.Member$ministriesArgs<ExtArgs>
@@ -2596,12 +4621,39 @@ export type $MemberPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     userId: bigint | null
     prefix: string
     firstName: string
+    middleName: string | null
     lastName: string
+    memberNumber: string | null
     phone: string | null
+    emailAddress: string | null
+    postalAddress: string | null
+    physicalAddress: string | null
     status: string
     imageUrl: string | null
     baptized: boolean
     baptismDate: Date | null
+    baptismDateKnown: string | null
+    baptismDateText: string | null
+    dateOfBirthKnown: string | null
+    dateOfBirthText: string | null
+    maritalStatus: string | null
+    ownChildren: string | null
+    dependentChildren: string | null
+    employmentStatus: string | null
+    educationalQualifications: string | null
+    belongsToHomeCell: string | null
+    homeCellAffiliation: string | null
+    lastCongregation: string | null
+    joinedChurchDateKnown: string | null
+    joinedChurchDateText: string | null
+    homeVillage: string | null
+    traditionalAuthority: string | null
+    homeDistrict: string | null
+    nextOfKin: string | null
+    nextOfKinPhone: string | null
+    householdHeadName: string | null
+    householdHeadIsMember: string | null
+    householdHeadPhone: string | null
     location: string | null
     createdAt: Date
     deletedAt: Date | null
@@ -2991,12 +5043,39 @@ export interface MemberFieldRefs {
   readonly userId: Prisma.FieldRef<"Member", 'BigInt'>
   readonly prefix: Prisma.FieldRef<"Member", 'String'>
   readonly firstName: Prisma.FieldRef<"Member", 'String'>
+  readonly middleName: Prisma.FieldRef<"Member", 'String'>
   readonly lastName: Prisma.FieldRef<"Member", 'String'>
+  readonly memberNumber: Prisma.FieldRef<"Member", 'String'>
   readonly phone: Prisma.FieldRef<"Member", 'String'>
+  readonly emailAddress: Prisma.FieldRef<"Member", 'String'>
+  readonly postalAddress: Prisma.FieldRef<"Member", 'String'>
+  readonly physicalAddress: Prisma.FieldRef<"Member", 'String'>
   readonly status: Prisma.FieldRef<"Member", 'String'>
   readonly imageUrl: Prisma.FieldRef<"Member", 'String'>
   readonly baptized: Prisma.FieldRef<"Member", 'Boolean'>
   readonly baptismDate: Prisma.FieldRef<"Member", 'DateTime'>
+  readonly baptismDateKnown: Prisma.FieldRef<"Member", 'String'>
+  readonly baptismDateText: Prisma.FieldRef<"Member", 'String'>
+  readonly dateOfBirthKnown: Prisma.FieldRef<"Member", 'String'>
+  readonly dateOfBirthText: Prisma.FieldRef<"Member", 'String'>
+  readonly maritalStatus: Prisma.FieldRef<"Member", 'String'>
+  readonly ownChildren: Prisma.FieldRef<"Member", 'String'>
+  readonly dependentChildren: Prisma.FieldRef<"Member", 'String'>
+  readonly employmentStatus: Prisma.FieldRef<"Member", 'String'>
+  readonly educationalQualifications: Prisma.FieldRef<"Member", 'String'>
+  readonly belongsToHomeCell: Prisma.FieldRef<"Member", 'String'>
+  readonly homeCellAffiliation: Prisma.FieldRef<"Member", 'String'>
+  readonly lastCongregation: Prisma.FieldRef<"Member", 'String'>
+  readonly joinedChurchDateKnown: Prisma.FieldRef<"Member", 'String'>
+  readonly joinedChurchDateText: Prisma.FieldRef<"Member", 'String'>
+  readonly homeVillage: Prisma.FieldRef<"Member", 'String'>
+  readonly traditionalAuthority: Prisma.FieldRef<"Member", 'String'>
+  readonly homeDistrict: Prisma.FieldRef<"Member", 'String'>
+  readonly nextOfKin: Prisma.FieldRef<"Member", 'String'>
+  readonly nextOfKinPhone: Prisma.FieldRef<"Member", 'String'>
+  readonly householdHeadName: Prisma.FieldRef<"Member", 'String'>
+  readonly householdHeadIsMember: Prisma.FieldRef<"Member", 'String'>
+  readonly householdHeadPhone: Prisma.FieldRef<"Member", 'String'>
   readonly location: Prisma.FieldRef<"Member", 'String'>
   readonly createdAt: Prisma.FieldRef<"Member", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"Member", 'DateTime'>

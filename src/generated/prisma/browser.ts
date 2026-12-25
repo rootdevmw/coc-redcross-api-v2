@@ -64,10 +64,10 @@ export type Ministry = Prisma.MinistryModel
 export type ContentType = Prisma.ContentTypeModel
 /**
  * Model Content
- * *UPDATE Content
- * SET slug = CAST(id AS CHAR)
- * WHERE slug IS NULL;
  * *
+ *  * UPDATE Content
+ *  * SET slug = CAST(id AS CHAR)
+ *  * WHERE slug IS NULL;
  */
 export type Content = Prisma.ContentModel
 /**

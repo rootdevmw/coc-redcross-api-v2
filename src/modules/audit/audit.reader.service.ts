@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import type { AuditLog } from '../../generated/prisma/client';
 import {
@@ -12,6 +12,50 @@ import { protectAuditSnapshot } from './audit-response';
 @Injectable()
 export class AuditReaderService {
   constructor(private prisma: PrismaService) {}
+
+  async findRecentActivity(
+    params: Pick<AccessListQuery, 'limit' | 'actorId'> = {},
+  ) {
+    const rawLimit = params.limit;
+    if (
+      rawLimit !== undefined &&
+      typeof rawLimit !== 'string' &&
+      typeof rawLimit !== 'number'
+    ) {
+      throw new BadRequestException('Choose a valid activity limit.');
+    }
+    const limit = rawLimit === undefined ? 300 : Number(rawLimit);
+    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 300) {
+      throw new BadRequestException('Choose an activity limit from 1 to 300.');
+    }
+
+    const rawActor = params.actorId;
+    if (
+      rawActor !== undefined &&
+      typeof rawActor !== 'string' &&
+      typeof rawActor !== 'number'
+    ) {
+      throw new BadRequestException('Choose a valid team member.');
+    }
+    const actorId = rawActor === undefined ? '' : String(rawActor).trim();
+    if (actorId && !/^[1-9]\d*$/.test(actorId)) {
+      throw new BadRequestException('Choose a valid team member.');
+    }
+    const where = actorId ? { userId: BigInt(actorId) } : {};
+    const [logs, total] = await Promise.all([
+      this.prisma.auditLog.findMany({
+        where,
+        take: limit,
+        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      }),
+      this.prisma.auditLog.count({ where }),
+    ]);
+
+    return {
+      data: await this.attachUsers(logs),
+      meta: { page: 1, limit, total },
+    };
+  }
 
   private async attachUsers(logs: AuditLog[]) {
     const userIds = Array.from(

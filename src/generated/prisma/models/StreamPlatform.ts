@@ -39,16 +39,19 @@ export type StreamPlatformSumAggregateOutputType = {
 export type StreamPlatformMinAggregateOutputType = {
   streamId: bigint | null
   platformId: bigint | null
+  watchUrl: string | null
 }
 
 export type StreamPlatformMaxAggregateOutputType = {
   streamId: bigint | null
   platformId: bigint | null
+  watchUrl: string | null
 }
 
 export type StreamPlatformCountAggregateOutputType = {
   streamId: number
   platformId: number
+  watchUrl: number
   _all: number
 }
 
@@ -66,16 +69,19 @@ export type StreamPlatformSumAggregateInputType = {
 export type StreamPlatformMinAggregateInputType = {
   streamId?: true
   platformId?: true
+  watchUrl?: true
 }
 
 export type StreamPlatformMaxAggregateInputType = {
   streamId?: true
   platformId?: true
+  watchUrl?: true
 }
 
 export type StreamPlatformCountAggregateInputType = {
   streamId?: true
   platformId?: true
+  watchUrl?: true
   _all?: true
 }
 
@@ -168,6 +174,7 @@ export type StreamPlatformGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 export type StreamPlatformGroupByOutputType = {
   streamId: bigint
   platformId: bigint
+  watchUrl: string | null
   _count: StreamPlatformCountAggregateOutputType | null
   _avg: StreamPlatformAvgAggregateOutputType | null
   _sum: StreamPlatformSumAggregateOutputType | null
@@ -196,6 +203,7 @@ export type StreamPlatformWhereInput = {
   NOT?: Prisma.StreamPlatformWhereInput | Prisma.StreamPlatformWhereInput[]
   streamId?: Prisma.BigIntFilter<"StreamPlatform"> | bigint | number
   platformId?: Prisma.BigIntFilter<"StreamPlatform"> | bigint | number
+  watchUrl?: Prisma.StringNullableFilter<"StreamPlatform"> | string | null
   stream?: Prisma.XOR<Prisma.StreamScalarRelationFilter, Prisma.StreamWhereInput>
   platform?: Prisma.XOR<Prisma.PlatformScalarRelationFilter, Prisma.PlatformWhereInput>
 }
@@ -203,8 +211,10 @@ export type StreamPlatformWhereInput = {
 export type StreamPlatformOrderByWithRelationInput = {
   streamId?: Prisma.SortOrder
   platformId?: Prisma.SortOrder
+  watchUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   stream?: Prisma.StreamOrderByWithRelationInput
   platform?: Prisma.PlatformOrderByWithRelationInput
+  _relevance?: Prisma.StreamPlatformOrderByRelevanceInput
 }
 
 export type StreamPlatformWhereUniqueInput = Prisma.AtLeast<{
@@ -214,6 +224,7 @@ export type StreamPlatformWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.StreamPlatformWhereInput | Prisma.StreamPlatformWhereInput[]
   streamId?: Prisma.BigIntFilter<"StreamPlatform"> | bigint | number
   platformId?: Prisma.BigIntFilter<"StreamPlatform"> | bigint | number
+  watchUrl?: Prisma.StringNullableFilter<"StreamPlatform"> | string | null
   stream?: Prisma.XOR<Prisma.StreamScalarRelationFilter, Prisma.StreamWhereInput>
   platform?: Prisma.XOR<Prisma.PlatformScalarRelationFilter, Prisma.PlatformWhereInput>
 }, "streamId_platformId">
@@ -221,6 +232,7 @@ export type StreamPlatformWhereUniqueInput = Prisma.AtLeast<{
 export type StreamPlatformOrderByWithAggregationInput = {
   streamId?: Prisma.SortOrder
   platformId?: Prisma.SortOrder
+  watchUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.StreamPlatformCountOrderByAggregateInput
   _avg?: Prisma.StreamPlatformAvgOrderByAggregateInput
   _max?: Prisma.StreamPlatformMaxOrderByAggregateInput
@@ -234,9 +246,11 @@ export type StreamPlatformScalarWhereWithAggregatesInput = {
   NOT?: Prisma.StreamPlatformScalarWhereWithAggregatesInput | Prisma.StreamPlatformScalarWhereWithAggregatesInput[]
   streamId?: Prisma.BigIntWithAggregatesFilter<"StreamPlatform"> | bigint | number
   platformId?: Prisma.BigIntWithAggregatesFilter<"StreamPlatform"> | bigint | number
+  watchUrl?: Prisma.StringNullableWithAggregatesFilter<"StreamPlatform"> | string | null
 }
 
 export type StreamPlatformCreateInput = {
+  watchUrl?: string | null
   stream: Prisma.StreamCreateNestedOneWithoutPlatformsInput
   platform: Prisma.PlatformCreateNestedOneWithoutStreamPlatformsInput
 }
@@ -244,9 +258,11 @@ export type StreamPlatformCreateInput = {
 export type StreamPlatformUncheckedCreateInput = {
   streamId: bigint | number
   platformId: bigint | number
+  watchUrl?: string | null
 }
 
 export type StreamPlatformUpdateInput = {
+  watchUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stream?: Prisma.StreamUpdateOneRequiredWithoutPlatformsNestedInput
   platform?: Prisma.PlatformUpdateOneRequiredWithoutStreamPlatformsNestedInput
 }
@@ -254,20 +270,23 @@ export type StreamPlatformUpdateInput = {
 export type StreamPlatformUncheckedUpdateInput = {
   streamId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   platformId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  watchUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StreamPlatformCreateManyInput = {
   streamId: bigint | number
   platformId: bigint | number
+  watchUrl?: string | null
 }
 
 export type StreamPlatformUpdateManyMutationInput = {
-
+  watchUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StreamPlatformUncheckedUpdateManyInput = {
   streamId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   platformId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  watchUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StreamPlatformListRelationFilter = {
@@ -280,6 +299,12 @@ export type StreamPlatformOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type StreamPlatformOrderByRelevanceInput = {
+  fields: Prisma.StreamPlatformOrderByRelevanceFieldEnum | Prisma.StreamPlatformOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
+}
+
 export type StreamPlatformStreamIdPlatformIdCompoundUniqueInput = {
   streamId: bigint | number
   platformId: bigint | number
@@ -288,6 +313,7 @@ export type StreamPlatformStreamIdPlatformIdCompoundUniqueInput = {
 export type StreamPlatformCountOrderByAggregateInput = {
   streamId?: Prisma.SortOrder
   platformId?: Prisma.SortOrder
+  watchUrl?: Prisma.SortOrder
 }
 
 export type StreamPlatformAvgOrderByAggregateInput = {
@@ -298,11 +324,13 @@ export type StreamPlatformAvgOrderByAggregateInput = {
 export type StreamPlatformMaxOrderByAggregateInput = {
   streamId?: Prisma.SortOrder
   platformId?: Prisma.SortOrder
+  watchUrl?: Prisma.SortOrder
 }
 
 export type StreamPlatformMinOrderByAggregateInput = {
   streamId?: Prisma.SortOrder
   platformId?: Prisma.SortOrder
+  watchUrl?: Prisma.SortOrder
 }
 
 export type StreamPlatformSumOrderByAggregateInput = {
@@ -395,11 +423,13 @@ export type StreamPlatformUncheckedUpdateManyWithoutPlatformNestedInput = {
 }
 
 export type StreamPlatformCreateWithoutStreamInput = {
+  watchUrl?: string | null
   platform: Prisma.PlatformCreateNestedOneWithoutStreamPlatformsInput
 }
 
 export type StreamPlatformUncheckedCreateWithoutStreamInput = {
   platformId: bigint | number
+  watchUrl?: string | null
 }
 
 export type StreamPlatformCreateOrConnectWithoutStreamInput = {
@@ -434,14 +464,17 @@ export type StreamPlatformScalarWhereInput = {
   NOT?: Prisma.StreamPlatformScalarWhereInput | Prisma.StreamPlatformScalarWhereInput[]
   streamId?: Prisma.BigIntFilter<"StreamPlatform"> | bigint | number
   platformId?: Prisma.BigIntFilter<"StreamPlatform"> | bigint | number
+  watchUrl?: Prisma.StringNullableFilter<"StreamPlatform"> | string | null
 }
 
 export type StreamPlatformCreateWithoutPlatformInput = {
+  watchUrl?: string | null
   stream: Prisma.StreamCreateNestedOneWithoutPlatformsInput
 }
 
 export type StreamPlatformUncheckedCreateWithoutPlatformInput = {
   streamId: bigint | number
+  watchUrl?: string | null
 }
 
 export type StreamPlatformCreateOrConnectWithoutPlatformInput = {
@@ -472,34 +505,42 @@ export type StreamPlatformUpdateManyWithWhereWithoutPlatformInput = {
 
 export type StreamPlatformCreateManyStreamInput = {
   platformId: bigint | number
+  watchUrl?: string | null
 }
 
 export type StreamPlatformUpdateWithoutStreamInput = {
+  watchUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   platform?: Prisma.PlatformUpdateOneRequiredWithoutStreamPlatformsNestedInput
 }
 
 export type StreamPlatformUncheckedUpdateWithoutStreamInput = {
   platformId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  watchUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StreamPlatformUncheckedUpdateManyWithoutStreamInput = {
   platformId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  watchUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StreamPlatformCreateManyPlatformInput = {
   streamId: bigint | number
+  watchUrl?: string | null
 }
 
 export type StreamPlatformUpdateWithoutPlatformInput = {
+  watchUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stream?: Prisma.StreamUpdateOneRequiredWithoutPlatformsNestedInput
 }
 
 export type StreamPlatformUncheckedUpdateWithoutPlatformInput = {
   streamId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  watchUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StreamPlatformUncheckedUpdateManyWithoutPlatformInput = {
   streamId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  watchUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -507,6 +548,7 @@ export type StreamPlatformUncheckedUpdateManyWithoutPlatformInput = {
 export type StreamPlatformSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   streamId?: boolean
   platformId?: boolean
+  watchUrl?: boolean
   stream?: boolean | Prisma.StreamDefaultArgs<ExtArgs>
   platform?: boolean | Prisma.PlatformDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["streamPlatform"]>
@@ -516,9 +558,10 @@ export type StreamPlatformSelect<ExtArgs extends runtime.Types.Extensions.Intern
 export type StreamPlatformSelectScalar = {
   streamId?: boolean
   platformId?: boolean
+  watchUrl?: boolean
 }
 
-export type StreamPlatformOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"streamId" | "platformId", ExtArgs["result"]["streamPlatform"]>
+export type StreamPlatformOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"streamId" | "platformId" | "watchUrl", ExtArgs["result"]["streamPlatform"]>
 export type StreamPlatformInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   stream?: boolean | Prisma.StreamDefaultArgs<ExtArgs>
   platform?: boolean | Prisma.PlatformDefaultArgs<ExtArgs>
@@ -533,6 +576,7 @@ export type $StreamPlatformPayload<ExtArgs extends runtime.Types.Extensions.Inte
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     streamId: bigint
     platformId: bigint
+    watchUrl: string | null
   }, ExtArgs["result"]["streamPlatform"]>
   composites: {}
 }
@@ -906,6 +950,7 @@ export interface Prisma__StreamPlatformClient<T, Null = never, ExtArgs extends r
 export interface StreamPlatformFieldRefs {
   readonly streamId: Prisma.FieldRef<"StreamPlatform", 'BigInt'>
   readonly platformId: Prisma.FieldRef<"StreamPlatform", 'BigInt'>
+  readonly watchUrl: Prisma.FieldRef<"StreamPlatform", 'String'>
 }
     
 

@@ -7,6 +7,20 @@ import {
   ValidateIf,
 } from 'class-validator';
 
+export class StreamDestinationDto {
+  @IsOptional()
+  @IsString()
+  platformId?: string;
+
+  @IsOptional()
+  @IsString()
+  name?: string;
+
+  @IsOptional()
+  @IsString()
+  watchUrl?: string;
+}
+
 export class CreateStreamDto {
   @IsString()
   title!: string;
@@ -29,4 +43,8 @@ export class CreateStreamDto {
   @IsArray()
   @IsString({ each: true })
   platformIds?: string[];
+
+  @IsOptional()
+  @IsArray()
+  destinations?: StreamDestinationDto[];
 }

@@ -63,7 +63,11 @@ export function streamEditorInput(input: unknown, partial: boolean) {
     isLive?: boolean;
     startsAt?: Date | null;
     endsAt?: Date | null;
-    platformIds?: bigint[];
+    destinations?: {
+      platformId?: bigint;
+      name?: string;
+      watchUrl?: string;
+    }[];
   } = {};
   if (!partial || source.title !== undefined)
     fields.title = requiredName(source.title);
@@ -85,10 +89,56 @@ export function streamEditorInput(input: unknown, partial: boolean) {
       }
     }
   }
-  if (source.platformIds !== undefined) {
+  if (source.destinations !== undefined) {
+    if (source.platformIds !== undefined)
+      throw new BadRequestException(
+        'Send destinations or platformIds, not both.',
+      );
+    if (!Array.isArray(source.destinations))
+      throw new BadRequestException('Choose stream destinations.');
+    const ids = new Set<string>();
+    const names = new Set<string>();
+    fields.destinations = source.destinations.map((value) => {
+      const item = objectInput(value);
+      const platformId =
+        item.platformId === undefined
+          ? undefined
+          : streamEditorId(item.platformId);
+      const name =
+        item.name === undefined ? undefined : requiredName(item.name);
+      if ((platformId === undefined) === (name === undefined))
+        throw new BadRequestException(
+          'Choose an existing platform or enter a new destination name.',
+        );
+      const key =
+        platformId === undefined
+          ? name!.toLocaleLowerCase()
+          : String(platformId);
+      const seen = platformId === undefined ? names : ids;
+      if (seen.has(key))
+        throw new BadRequestException('Choose each destination only once.');
+      seen.add(key);
+      let watchUrl: string | undefined;
+      if (item.watchUrl !== undefined) {
+        const normalized = streamPlatformUrl(item.watchUrl);
+        if (!normalized)
+          throw new BadRequestException(
+            'Enter a full http or https watch link of at most 191 characters, without credentials.',
+          );
+        watchUrl = normalized;
+      } else if (name !== undefined) {
+        throw new BadRequestException(
+          'Enter a watch link for each new destination.',
+        );
+      }
+      return { platformId, name, watchUrl };
+    });
+  } else if (source.platformIds !== undefined) {
     if (!Array.isArray(source.platformIds))
       throw new BadRequestException('Choose platform records.');
-    fields.platformIds = [...new Set(source.platformIds.map(streamEditorId))];
+    fields.destinations = [
+      ...new Set(source.platformIds.map(streamEditorId)),
+    ].map((platformId) => ({ platformId }));
   }
   return fields;
 }
@@ -177,28 +227,70 @@ export async function saveStreamEditor(
           (!start || end.getTime() <= start.getTime())
         )
           throw new BadRequestException('End time must be after start time.');
-        const platforms =
-          fields.platformIds === undefined
-            ? (before?.platforms ?? [])
-                .filter((link) => !link.platform.deletedAt)
-                .map((link) => link.platform)
-            : await tx.platform.findMany({
-                where: { id: { in: fields.platformIds }, deletedAt: null },
-              });
-        if (
-          fields.platformIds !== undefined &&
-          platforms.length !== fields.platformIds.length
-        )
-          throw new BadRequestException(
-            'A selected platform is no longer available.',
+        let destinations: Array<{
+          platformId: bigint;
+          platform: Platform;
+          watchUrl: string;
+        }>;
+        if (fields.destinations === undefined) {
+          destinations = (before?.platforms ?? [])
+            .filter((link) => !link.platform.deletedAt)
+            .map((link) => ({
+              platformId: link.platformId,
+              platform: link.platform,
+              watchUrl: link.watchUrl ?? link.platform.url,
+            }));
+        } else {
+          const ids = fields.destinations.flatMap((destination) =>
+            destination.platformId === undefined
+              ? []
+              : [destination.platformId],
           );
+          const existing = ids.length
+            ? await tx.platform.findMany({
+                where: { id: { in: ids }, deletedAt: null },
+              })
+            : [];
+          const byId = new Map(
+            existing.map((platform) => [platform.id, platform]),
+          );
+          if (existing.length !== ids.length)
+            throw new BadRequestException(
+              'A selected platform is no longer available.',
+            );
+          destinations = [];
+          for (const destination of fields.destinations) {
+            if (destination.platformId !== undefined) {
+              const platform = byId.get(destination.platformId)!;
+              destinations.push({
+                platformId: platform.id,
+                platform,
+                watchUrl: destination.watchUrl ?? platform.url,
+              });
+              continue;
+            }
+            const platform = await tx.platform.create({
+              data: {
+                name: destination.name!,
+                url: destination.watchUrl!,
+              },
+            });
+            destinations.push({
+              platformId: platform.id,
+              platform,
+              watchUrl: destination.watchUrl!,
+            });
+          }
+        }
         if (fields.isLive ?? before?.isLive ?? false) {
           if (
             !start ||
             !end ||
             start.getTime() > now.getTime() ||
             end.getTime() <= now.getTime() ||
-            !platforms.some((platform) => streamPlatformUrl(platform.url))
+            !destinations.some((destination) =>
+              streamPlatformUrl(destination.watchUrl),
+            )
           )
             throw new BadRequestException(
               'Go live requires a start time that has arrived, a future end time and an available platform link. Confirm the broadcast is airing on its provider first.',
@@ -213,7 +305,7 @@ export async function saveStreamEditor(
             },
             data: { isLive: false },
           });
-        const { platformIds, ...scalars } = fields;
+        const { destinations: _destinations, ...scalars } = fields;
         const after =
           streamId === undefined
             ? await tx.stream.create({
@@ -223,8 +315,9 @@ export async function saveStreamEditor(
                   slug: slug!,
                   isLive: fields.isLive ?? false,
                   platforms: {
-                    create: (platformIds ?? []).map((platformId) => ({
-                      platformId,
+                    create: destinations.map((destination) => ({
+                      platformId: destination.platformId,
+                      watchUrl: destination.watchUrl,
                     })),
                   },
                 },
@@ -234,19 +327,45 @@ export async function saveStreamEditor(
                 where: { id: streamId },
                 data: {
                   ...scalars,
-                  ...(platformIds !== undefined && {
+                  ...(fields.destinations !== undefined && {
                     platforms: {
-                      deleteMany: platformIds.length
-                        ? { platformId: { notIn: platformIds } }
+                      deleteMany: destinations.length
+                        ? {
+                            platformId: {
+                              notIn: destinations.map(
+                                (destination) => destination.platformId,
+                              ),
+                            },
+                          }
                         : {},
-                      create: platformIds
+                      update: destinations
+                        .filter((destination) =>
+                          before!.platforms.some(
+                            (link) =>
+                              link.platformId === destination.platformId,
+                          ),
+                        )
+                        .map((destination) => ({
+                          where: {
+                            streamId_platformId: {
+                              streamId,
+                              platformId: destination.platformId,
+                            },
+                          },
+                          data: { watchUrl: destination.watchUrl },
+                        })),
+                      create: destinations
                         .filter(
-                          (platformId) =>
+                          (destination) =>
                             !before!.platforms.some(
-                              (link) => link.platformId === platformId,
+                              (link) =>
+                                link.platformId === destination.platformId,
                             ),
                         )
-                        .map((platformId) => ({ platformId })),
+                        .map((destination) => ({
+                          platformId: destination.platformId,
+                          watchUrl: destination.watchUrl,
+                        })),
                     },
                   }),
                 },
@@ -272,7 +391,10 @@ export async function saveStreamEditor(
     success: true,
     data: {
       ...result.after,
-      platforms: result.after.platforms.map((link) => link.platform),
+      platforms: result.after.platforms.map((link) => {
+        const url = link.watchUrl ?? link.platform.url;
+        return { ...link.platform, url, watchUrl: url };
+      }),
     },
     meta: {},
   };

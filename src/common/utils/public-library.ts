@@ -19,7 +19,10 @@ const streamSelect = {
   platforms: {
     where: { platform: { deletedAt: null } },
     orderBy: { platformId: 'asc' },
-    select: { platform: { select: { id: true, name: true, url: true } } },
+    select: {
+      watchUrl: true,
+      platform: { select: { id: true, name: true, url: true } },
+    },
   },
 } satisfies Prisma.StreamSelect;
 const publicationSelect = {
@@ -42,7 +45,10 @@ function visibleStream(
 ) {
   return {
     ...stream,
-    platforms: stream.platforms.map(({ platform }) => platform),
+    platforms: stream.platforms.map(({ platform, watchUrl }) => {
+      const url = watchUrl ?? platform.url;
+      return { ...platform, url, watchUrl: url };
+    }),
   };
 }
 export async function listPublicBroadcasts(

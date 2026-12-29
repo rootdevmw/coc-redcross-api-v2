@@ -292,7 +292,10 @@ export class StreamsService {
   private format(stream: StreamWithPlatforms) {
     return {
       ...stream,
-      platforms: stream.platforms.map((p) => p.platform),
+      platforms: stream.platforms.map((link) => {
+        const url = link.watchUrl ?? link.platform.url;
+        return { ...link.platform, url, watchUrl: url };
+      }),
     };
   }
 }

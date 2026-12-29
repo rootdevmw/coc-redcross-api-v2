@@ -3195,7 +3195,8 @@ export type PlatformScalarFieldEnum = (typeof PlatformScalarFieldEnum)[keyof typ
 
 export const StreamPlatformScalarFieldEnum = {
   streamId: 'streamId',
-  platformId: 'platformId'
+  platformId: 'platformId',
+  watchUrl: 'watchUrl'
 } as const
 
 export type StreamPlatformScalarFieldEnum = (typeof StreamPlatformScalarFieldEnum)[keyof typeof StreamPlatformScalarFieldEnum]
@@ -3535,6 +3536,13 @@ export const PlatformOrderByRelevanceFieldEnum = {
 } as const
 
 export type PlatformOrderByRelevanceFieldEnum = (typeof PlatformOrderByRelevanceFieldEnum)[keyof typeof PlatformOrderByRelevanceFieldEnum]
+
+
+export const StreamPlatformOrderByRelevanceFieldEnum = {
+  watchUrl: 'watchUrl'
+} as const
+
+export type StreamPlatformOrderByRelevanceFieldEnum = (typeof StreamPlatformOrderByRelevanceFieldEnum)[keyof typeof StreamPlatformOrderByRelevanceFieldEnum]
 
 
 export const PublicationOrderByRelevanceFieldEnum = {
